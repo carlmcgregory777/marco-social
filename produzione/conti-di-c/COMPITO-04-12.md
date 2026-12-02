@@ -1,6 +1,6 @@
 # Compito del 04/12 dopo le 22:10 (reset ElevenLabs)
 
-Il compito programmato automatico non è stato creato: serve il permesso di Marco. Questo è il testo da usare (incollarlo in una sessione nuova, oppure crearlo come compito programmato).
+Compito programmato creato il 02/12: «conti-di-c-voce-render-programma», parte il 04/12 alle 22:20 (Auto). Questi sono i suoi passi.
 
 1. Voce: `cd produzione/conti-di-c && PYTHONIOENCODING=utf-8 python costruisci.py voce tutti` (servono ~10.300 caratteri; lo script controlla e si ferma da solo).
 2. Render: `bash render.sh tutti` in background (un render alla volta, priorità bassa).
