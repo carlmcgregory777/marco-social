@@ -1,0 +1,226 @@
+"""I CONTI DI C v2 (cartone) — voce, mix e dati Remotion.
+
+Uso:  python costruisci2.py R1 R2 ...   (oppure: tutti)
+- Narratore: voce standard ElevenLabs sull'account gratis (variabile utente ELEVENLABS_API_KEY_FREE).
+- Battute di C: voce Julian sull'account a pagamento (ELEVENLABS_API_KEY). Se i caratteri non bastano,
+  la battuta usa per ora la voce di riserva e si rifà dopo (basta cancellare il file in cache).
+- Le chiavi non vanno mai stampate. Prima di ogni richiesta controlla i caratteri rimasti.
+Scrive: remotion-c/public-cc2/cc2-<id>/mix.wav e remotion-c/src/cartone/cc2-dati.ts
+"""
+import base64, hashlib, json, os, subprocess, sys, winreg
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+QUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(QUI))
+sys.path.insert(0, str(QUI.parent))
+from copioni import REEL  # noqa: E402
+from costruisci import mostra, leggi_audio, media, pop, SR  # noqa: E402
+
+PROD = QUI.parent.parent
+REM = PROD / "remotion-c"
+PUB = REM / "public-cc2"
+WALTZ = PROD / "script" / "burton_waltz.py"
+
+NARRATORE = ("TX3LPaxmHKxFdv7VOQHJ", "ELEVENLABS_API_KEY_FREE")   # Liam (standard), account gratis
+VOCE_C = ("7p1Ofvcwsv7UBPoFNcpI", "ELEVENLABS_API_KEY")           # Julian, la voce di C (account a pagamento)
+RISERVA_C = ("N2lVS1w4EtoT3dr4eOWO", "ELEVENLABS_API_KEY_FREE")   # Callum, solo se Julian non ha crediti
+MODELLO = "eleven_v4"
+PROVVISORI = []
+
+
+def chiave(nome):
+    k = os.environ.get(nome)
+    if k:
+        return k
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as h:
+        return winreg.QueryValueEx(h, nome)[0]
+
+
+def richiesta(url, nome_chiave, corpo=None):
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo else None,
+                                 headers={"xi-api-key": chiave(nome_chiave), "Content-Type": "application/json"},
+                                 method="POST" if corpo else "GET")
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(r.read())
+
+
+def rimasti(nome_chiave):
+    s = richiesta("https://api.elevenlabs.io/v1/user/subscription", nome_chiave)
+    return s["character_limit"] - s["character_count"]
+
+
+def tts(testo, voce, cart, velocita=1.08):
+    """Genera (o prende dalla cache) l'audio di un gruppo. Ritorna (wav float32, inizi dei caratteri)."""
+    vid, nk = voce
+    h = hashlib.sha1(f"{vid}|{MODELLO}|{velocita}|{testo}".encode()).hexdigest()[:12]
+    mp3, js = cart / f"v-{h}.mp3", cart / f"v-{h}.json"
+    if not js.exists():
+        if rimasti(nk) < len(testo) + 20:
+            raise RuntimeError(f"crediti finiti su {nk}")
+        r = richiesta(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128", nk,
+                      {"text": testo, "model_id": MODELLO,
+                       "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": velocita}})
+        mp3.write_bytes(base64.b64decode(r["audio_base64"]))
+        al = r["alignment"] if "".join(r["alignment"]["characters"]) == testo else (r.get("normalized_alignment") or r["alignment"])
+        js.write_text(json.dumps({"testo": testo, "al": al}, ensure_ascii=False), encoding="utf-8")
+        print(f"  voce nuova ({len(testo)} car.)")
+    d = json.loads(js.read_text(encoding="utf-8"))
+    st = d["al"]["character_start_times_seconds"]
+    en = d["al"]["character_end_times_seconds"]
+    if len(st) != len(testo):
+        st = [st[min(len(st) - 1, round(i * len(st) / len(testo)))] for i in range(len(testo))]
+        en = [en[min(len(en) - 1, round(i * len(en) / len(testo)))] for i in range(len(testo))]
+    a = leggi_audio(mp3)
+    return a, st, en
+
+
+def costruisci(R, n):
+    cart = PUB / f"cc2-{R['id'].lower()}"
+    cart.mkdir(parents=True, exist_ok=True)
+    beats = R["beats"]
+    # gruppi di beat consecutivi con la stessa voce
+    gruppi = []
+    for i, b in enumerate(beats):
+        chi = "c" if b.get("cv") else "n"
+        if gruppi and gruppi[-1]["chi"] == chi:
+            gruppi[-1]["beat"].append(i)
+        else:
+            gruppi.append({"chi": chi, "beat": [i]})
+    voce_tot = np.zeros(0, np.float32)
+    parole, inizio_beat, marcatori = [], {}, {}
+    cursore = 0.15
+    for g in gruppi:
+        pezzi, pos = [], []
+        for i in g["beat"]:
+            raw = (beats[i]["cv"] or beats[i]["v"]).strip()
+            # posizioni dei «|» nel testo pulito
+            pulito, mk = "", []
+            for ch in raw:
+                if ch == "|":
+                    mk.append(len(pulito))
+                else:
+                    pulito += ch
+            pulito = " ".join(pulito.split())
+            pos.append((i, sum(len(p) + 1 for p in pezzi), pulito, mk))
+            pezzi.append(pulito)
+        testo = " ".join(pezzi)
+        if g["chi"] == "c":
+            try:
+                a, st, en = tts(testo, VOCE_C, cart, velocita=1.0)
+            except Exception as ex:
+                # niente voce sostitutiva per C (Marco: la voce di C non cambia mai): silenzio provvisorio, da rifare
+                print("  Julian non disponibile:", ex, "→ battuta PROVVISORIA muta:", testo)
+                dur = len(testo) / 14.0
+                a = np.zeros(int(SR * dur), np.float32)
+                st = [i / 14.0 for i in range(len(testo))]
+                en = [(i + 1) / 14.0 for i in range(len(testo))]
+                PROVVISORI.append(R["id"])
+        else:
+            try:
+                a, st, en = tts(testo, NARRATORE, cart)
+            except RuntimeError:
+                a, st, en = tts(testo, (NARRATORE[0], "ELEVENLABS_API_KEY"), cart)
+        voce_tot = np.concatenate([voce_tot, np.zeros(int(SR * cursore) - len(voce_tot) if int(SR * cursore) > len(voce_tot) else 0, np.float32)])
+        base = len(voce_tot) / SR
+        voce_tot = np.concatenate([voce_tot, a])
+        for i, off, pulito, mk in pos:
+            inizio_beat[i] = base + st[off]
+            marcatori[i] = [base + st[min(len(st) - 1, off + m)] for m in mk]
+            import re
+            for m in re.finditer(r"\S+", pulito):
+                k0, k1 = off + m.start(), off + m.end() - 1
+                parole.append([round(base + st[k0], 3), round(base + en[min(len(en) - 1, k1)], 3), m.group(0).strip(".,:;!?«»\"'"), 1 if g["chi"] == "c" else 0])
+        cursore = len(voce_tot) / SR + (0.3 if g["chi"] == "c" else 0.18)
+    # sottotitoli: numeri in cifre
+    tmp = [[p[0], p[2], p[3]] for p in parole]
+    vis = mostra([[x[0], x[1], x[2]] for x in tmp])
+    fine_map = {p[0]: p[1] for p in parole}
+    parole_vis = [[w[0], fine_map.get(w[0], w[0] + 0.3), w[1], w[2]] for w in vis]
+    fine = len(voce_tot) / SR + 0.4
+    out_beats = []
+    for i, b in enumerate(beats):
+        t0 = 0.0 if i == 0 else round(inizio_beat[i] - 0.05, 3)
+        mk = marcatori[i]
+        def tempo(a):
+            return round(t0 if a == 0 else mk[min(a, len(mk)) - 1], 3)
+        el = []
+        for e in b["el"]:
+            e2 = {k: v for k, v in e.items() if k != "a"}
+            e2["t"] = tempo(e.get("a", 0))
+            for key in ("voci", "righe"):
+                if key in e2 and isinstance(e2[key], list) and e2[key] and isinstance(e2[key][0], dict):
+                    e2[key] = [{**{k: v for k, v in x.items() if k != "a"}, "t": tempo(x.get("a", e.get("a", 0)))} for x in e2[key]]
+            if isinstance(e2.get("tot"), dict):
+                e2["tot"] = {**{k: v for k, v in e2["tot"].items() if k != "a"}, "t": tempo(e2["tot"].get("a", e.get("a", 0)))}
+            el.append(e2)
+        out_beats.append({"t": t0, "scena": b["scena"], "posa": b["posa"], "espr": b["espr"], "c": b["c"], "parla": bool(b.get("cv")),
+                          "guarda": b.get("guarda", 0), "el": el, "cont": b.get("cont"), "chips": b.get("chips")})
+    for i in range(len(out_beats)):
+        out_beats[i]["fino"] = out_beats[i + 1]["t"] if i + 1 < len(out_beats) else round(fine, 3)
+    mix(R, n, voce_tot, out_beats, fine, cart)
+    return {"id": R["id"], "n": n, "titolo": R["slug"], "parole": parole_vis, "beats": out_beats, "fine": round(fine, 3),
+            "cartella": f"cc2-{R['id'].lower()}", "cop": R["cop"]}
+
+
+def whoosh(dur=0.22):
+    x = np.random.default_rng(3).standard_normal(int(SR * dur)).astype(np.float32)
+    env = np.sin(np.linspace(0, np.pi, len(x))) ** 2
+    y = media(x, 40) * env * 0.5
+    return y.astype(np.float32)
+
+
+def mix(R, n, voce, beats, fine, cart):
+    L = int(SR * (fine + 2.2))
+    v = np.zeros(L, np.float32)
+    v[: min(L, len(voce))] = voce[:L]
+    mus_wav = cart / "musica.wav"
+    if not mus_wav.exists():
+        subprocess.run([sys.executable, str(WALTZ), f"{fine + 2.5:.2f}", str(mus_wav), str([2, 3, 1][n % 3])], check=True, capture_output=True)
+    mus = leggi_audio(mus_wav)
+    mus = np.resize(mus, L) if len(mus) < L else mus[:L]
+    env = media(np.abs(v), int(SR * 0.25))
+    att = media(np.where(env > 0.01, 10 ** (-25 / 20), 10 ** (-16 / 20)).astype(np.float32), int(SR * 0.25))
+    sfx = np.zeros(L, np.float32)
+    w = whoosh()
+    for b in beats[1:]:
+        i = int(b["t"] * SR)
+        sfx[i:i + len(w)] += w[: max(0, L - i)] * 0.6
+    for b in beats:
+        for e in b["el"]:
+            if e["k"] in ("raggi",):
+                continue
+            i = int(e["t"] * SR)
+            p = pop(f0={"timbro": 300, "cartello": 600, "emoji": 1300, "flash": 200}.get(e["k"], 1000))
+            sfx[i:i + len(p)] += p[: max(0, L - i)]
+    y = v + mus * att + sfx
+    y[-int(SR * 1.2):] *= np.linspace(1, 0, int(SR * 1.2))
+    y = y / (np.max(np.abs(y)) or 1) * 0.9
+    sf.write(cart / "mix.wav", y, SR)
+
+
+if __name__ == "__main__":
+    ids = sys.argv[1:] or ["tutti"]
+    p = REM / "src" / "cartone" / "cc2-dati.ts"
+    dati = {}
+    if p.exists():
+        try:
+            dati = json.loads(p.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+        except Exception:
+            dati = {}
+    for n, R in enumerate(REEL, 1):
+        if ids == ["tutti"] or R["id"] in ids:
+            print(R["id"])
+            try:
+                dati[R["id"]] = costruisci(R, n)
+                print(f"  {dati[R['id']]['fine']:.1f} s")
+            except Exception as ex:
+                print("  SALTATO:", ex)
+    p.write_text("// generato da produzione/conti-di-c/v2/costruisci2.py — non modificare a mano\n"
+                 f"export const DATI_CC2: Record<string, any> = {json.dumps(dati, ensure_ascii=False)};\n", encoding="utf-8")
+    print("scritto", p)
+    if PROVVISORI:
+        print("ATTENZIONE: battute di C mute (rifare dopo il reset di ElevenLabs):", sorted(set(PROVVISORI)))
