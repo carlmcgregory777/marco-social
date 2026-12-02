@@ -9,6 +9,7 @@ for ID in "$@"; do
   abbassa &
   if [[ "$ID" == Y* ]]; then   # video lungo YouTube 16:9
     npx remotion render src/index.ts "CC2W-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || echo "ERRORE $ID"
+    npx remotion still src/index.ts "CC2THUMB-$ID" "$OUT/$ID-miniatura.jpg" --public-dir=public-cc2 --log=error
     ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$ID.mp4"; continue
   fi
   npx remotion render src/index.ts "CC2-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || { echo "ERRORE $ID"; continue; }

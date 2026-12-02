@@ -310,11 +310,11 @@ R10 = {
 }
 
 from copione_y1 import Y1
-from temi import N1, N2, N3, N4, N5, N6
+from temi import N1, N2, N3, N4, N5, N6, N7  # N2 tredicesima fuori: già fatta (A24)
 
 # 02/12/2026 (Marco: «troppo lenti», «temi sull'onda»): via il riepilogo, restano i 4 evergreen adatti a Natale + 6 temi del momento.
 # R4, R5, R7, R8, R9, R10 restano qui sotto, fuori dalla lista: si possono riprendere più avanti.
 for _r in (R1, R2, R3, R6):
     _r["beats"] = [b for b in _r["beats"] if not (b["v"] or "").startswith("Ricapitolando")]
 
-REEL = [N2, N1, N3, N4, R6, R2, R3, R1, N5, N6, Y1]
+REEL = [N1, N7, N3, N4, R6, R2, R3, R1, N5, N6, Y1]

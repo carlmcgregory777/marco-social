@@ -392,3 +392,23 @@ export const CoverCC2: React.FC<{ id: string }> = ({ id }) => {
     </AbsoluteFill>
   );
 };
+
+// miniatura YouTube 1280×720 del video lungo: C grande a sinistra, titolo a destra
+export const MiniaturaCC2: React.FC<{ id: string }> = ({ id }) => {
+  const R: Reel = DATI_CC2[id];
+  const c = R.cop;
+  return (
+    <AbsoluteFill style={{ background: "#f4ecdf", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: -40, top: -760, width: 1080, height: 1920, transform: "scale(1.25)", transformOrigin: "0 0" }}><Scena nome={c.scena} sfoca={4} /></div>
+      <AbsoluteFill style={{ background: "rgba(244,236,223,0.3)" }} />
+      <div style={{ position: "absolute", left: -10, top: 60, width: 560, height: 1008 }}>
+        <PersonaggioC posa={POSE[c.posa as Posa]} posaNome={c.posa} espr={c.espr} />
+      </div>
+      {c.emoji && <div style={{ position: "absolute", left: 400, top: 430, fontSize: 200, transform: "rotate(10deg)", filter: "drop-shadow(0 10px 0 rgba(36,27,47,0.35))" }}>{c.emoji}</div>}
+      <div style={{ position: "absolute", left: 560, right: 40, top: 150, fontFamily: ANTON, fontSize: 120, lineHeight: 1.02, color: LINEA, textTransform: "uppercase", textShadow: "0 8px 0 rgba(255,255,255,0.9)" }}>
+        {(c.righe as string[]).map((r, i) => <div key={i}><Ev s={r} /></div>)}
+      </div>
+      <div style={{ position: "absolute", top: 50, left: 560, fontFamily: MONO, fontWeight: 700, fontSize: 32, color: "#fff", background: VIOLA, padding: "4px 14px", borderRadius: 10 }}>I CONTI DI C</div>
+    </AbsoluteFill>
+  );
+};

@@ -1,6 +1,6 @@
 import { Composition } from "remotion";
 import { ProvaC } from "./cartone/ProvaC";
-import { ContiC2, CoverCC2, durataCC2 } from "./cartone/ContiC2";
+import { ContiC2, CoverCC2, MiniaturaCC2, durataCC2 } from "./cartone/ContiC2";
 import { DATI_CC2 } from "./cartone/cc2-dati";
 import { ContiC, CoverContiC, durataContiC } from "./ContiC";
 import { DATI_CONTIC } from "./contic-dati";
@@ -61,6 +61,7 @@ export const RemotionRoot: React.FC = () => {
       {Object.keys(DATI_CC2).map((id) => <Composition key={`cc2${id}`} id={`CC2-${id}`} component={ContiC2} durationInFrames={durataCC2(id)} fps={30} width={1080} height={1920} defaultProps={{ id }} />)}
       {Object.keys(DATI_CC2).map((id) => <Composition key={`cc2c${id}`} id={`CC2COVER-${id}`} component={CoverCC2} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ id }} />)}
       {Object.keys(DATI_CC2).map((id) => <Composition key={`cc2w${id}`} id={`CC2W-${id}`} component={ContiC2} durationInFrames={durataCC2(id)} fps={30} width={1920} height={1080} defaultProps={{ id, largo: true }} />)}
+      {Object.keys(DATI_CC2).map((id) => <Composition key={`cc2m${id}`} id={`CC2THUMB-${id}`} component={MiniaturaCC2} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ id }} />)}
       <Composition id="PROVAC" component={ProvaC} durationInFrames={1} fps={30} width={2560} height={1300} />
       {Object.keys(DATI_CONTIC).map((id) => (
         <Composition key={id} id={`CONTIC-${id}`} component={ContiC} durationInFrames={durataContiC(id)} fps={30} width={1080} height={1920} defaultProps={{ id }} />
