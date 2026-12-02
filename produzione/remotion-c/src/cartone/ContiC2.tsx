@@ -60,7 +60,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
   if (!vis) return null;
   switch (e.k) {
     case "titolo": {
-      const size = e.size ?? 96;
+      const size = e.size ?? 118;
       return (
         <div style={{ position: "absolute", left: 50, right: 50, top: e.y ?? 300, textAlign: "center", fontFamily: ANTON, fontSize: size, lineHeight: 1.08, color: e.col ?? LINEA, textTransform: "uppercase", transform: `scale(${0.6 + 0.4 * a})`, opacity: Math.min(1, a * 2), textShadow: e.ombra ? "0 6px 0 rgba(255,255,255,0.8)" : undefined }}>
           {(e.righe as string[]).map((r, i) => <div key={i}><Ev s={r} /></div>)}
@@ -71,12 +71,12 @@ function Elemento({ e, f }: { e: El; f: number }) {
       const p = ease(f, d, d + (e.conta ?? 22));
       const v = (e.da ?? 0) + ((e.val as number) - (e.da ?? 0)) * p;
       const testo = (e.pre ?? "") + euro(v, e.dec ?? 0) + (e.suf ?? "");
-      const size = Math.min(e.size ?? 200, Math.floor(1700 / Math.max(4, testo.length)));
+      const size = Math.min((e.size ?? 200) * 1.15, Math.floor(1900 / Math.max(4, testo.length)));
       return (
         <div style={{ position: "absolute", left: 0, right: 0, top: e.y ?? 330, textAlign: "center", transform: `scale(${0.5 + 0.5 * a}) rotate(${(1 - a) * -6}deg)` }}>
           {e.sopra && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 40, color: "#fff", background: LINEA, display: "inline-block", padding: "6px 18px", borderRadius: 10, marginBottom: 14 }}>{e.sopra}</div>}
           <div style={{ fontFamily: ANTON, fontSize: size, lineHeight: 1, color: e.col === "rosso" ? ROSSO : e.col === "verde" ? VERDE : LINEA, WebkitTextStroke: "0px", textShadow: "0 8px 0 rgba(255,255,255,0.9)" }}>{testo}</div>
-          {e.sotto && <div style={{ fontFamily: MANO, fontSize: 64, color: VIOLA, marginTop: 6 }}>{e.sotto}</div>}
+          {e.sotto && <div style={{ fontFamily: MANO, fontSize: 76, color: VIOLA, marginTop: 6 }}>{e.sotto}</div>}
         </div>
       );
     }
@@ -90,7 +90,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
             <div style={{ position: "absolute", right: 60, top: -130, width: 5, height: 130, background: LINEA }} />
             <div style={{ ...box, background: "#c9894e", borderColor: LINEA, padding: "14px 40px", textAlign: "center", minWidth: 520 }}>
               {e.sopra && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#fff3d6" }}>{e.sopra}</div>}
-              <div style={{ fontFamily: ANTON, fontSize: 66, color: "#fff", textTransform: "uppercase", letterSpacing: 1 }}>{e.testo}</div>
+              <div style={{ fontFamily: ANTON, fontSize: 82, color: "#fff", textTransform: "uppercase", letterSpacing: 1 }}>{e.testo}</div>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
     case "etichetta": {
       return (
         <div style={{ position: "absolute", left: (e.x ?? 540), top: e.y ?? 700, transform: `translateX(-50%) scale(${a}) rotate(${e.rot ?? -3}deg)` }}>
-          <div style={{ ...box, background: e.col === "rosso" ? ROSSO : e.col === "verde" ? VERDE : e.col === "viola" ? VIOLA : e.col === "giallo" ? GIALLO : "#fff", color: ["rosso", "verde", "viola"].includes(e.col) ? "#fff" : LINEA, fontFamily: ANTON, fontSize: e.size ?? 60, padding: "8px 26px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+          <div style={{ ...box, background: e.col === "rosso" ? ROSSO : e.col === "verde" ? VERDE : e.col === "viola" ? VIOLA : e.col === "giallo" ? GIALLO : "#fff", color: ["rosso", "verde", "viola"].includes(e.col) ? "#fff" : LINEA, fontFamily: ANTON, fontSize: (e.size ?? 60) * 1.25, padding: "10px 30px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
             {e.ok && "✓ "}{e.no && "✗ "}<Ev s={e.testo} />
           </div>
         </div>
@@ -124,7 +124,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
       // pannello a passi: ogni voce entra al suo tempo (tv)
       return (
         <div style={{ position: "absolute", left: 70, right: 70, top: e.y ?? 270, ...box, background: "rgba(29,26,36,0.94)", padding: "30px 40px", transform: `scale(${0.9 + 0.1 * a})`, opacity: Math.min(1, a * 2) }}>
-          <div style={{ fontFamily: ANTON, fontSize: 70, color: "#fff", textAlign: "center", marginBottom: 12 }}><Ev s={e.titolo} /></div>
+          <div style={{ fontFamily: ANTON, fontSize: 84, color: "#fff", textAlign: "center", marginBottom: 12 }}><Ev s={e.titolo} /></div>
           {(e.voci as { s: string; t: number; nota?: string }[]).map((v, i) => {
             const vd = v.t * FPS;
             const on = f >= vd;
@@ -133,7 +133,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
               <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 22, margin: "16px 0", opacity: on ? 1 : 0.25 }}>
                 <div style={{ width: 58, height: 58, borderRadius: 12, border: "5px solid #fff", background: on ? GIALLO : "transparent", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 46, color: LINEA, transform: `scale(${on ? k : 1})` }}>{on ? "✓" : ""}</div>
                 <div>
-                  <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 50, color: "#fff", lineHeight: 1.15 }}>{i + 1}. <Ev s={v.s} /></div>
+                  <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 58, color: "#fff", lineHeight: 1.15 }}>{i + 1}. <Ev s={v.s} /></div>
                   {v.nota && on && <div style={{ fontFamily: MONO, fontSize: 32, color: GIALLO, marginTop: 4 }}>{v.nota}</div>}
                 </div>
               </div>
@@ -145,9 +145,9 @@ function Elemento({ e, f }: { e: El; f: number }) {
     case "lavagna": {
       return (
         <div style={{ position: "absolute", left: 60, right: 60, top: e.y ?? 260, background: "#2e4a3a", border: "18px solid #8a5a33", borderRadius: 18, padding: "34px 44px", boxShadow: ombra, transform: `scale(${a})`, transformOrigin: "50% 0" }}>
-          <div style={{ fontFamily: MANO, fontSize: 70, color: "#fff", borderBottom: "4px dashed rgba(255,255,255,0.5)", paddingBottom: 6, marginBottom: 10 }}>{e.titolo} ✓</div>
+          <div style={{ fontFamily: MANO, fontSize: 80, color: "#fff", borderBottom: "4px dashed rgba(255,255,255,0.5)", paddingBottom: 6, marginBottom: 10 }}>{e.titolo} ✓</div>
           {(e.voci as { s: string; t: number }[]).map((v, i) => f >= v.t * FPS && (
-            <div key={i} style={{ fontFamily: MANO, fontSize: 58, color: i === e.voci.length - 1 && e.ultimaGialla ? GIALLO : "#f3f3e8", lineHeight: 1.25, opacity: ease(f, v.t * FPS, v.t * FPS + 6) }}>{e.numeri === false ? "→ " : `${i + 1}. `}{v.s}</div>
+            <div key={i} style={{ fontFamily: MANO, fontSize: 68, color: i === e.voci.length - 1 && e.ultimaGialla ? GIALLO : "#f3f3e8", lineHeight: 1.25, opacity: ease(f, v.t * FPS, v.t * FPS + 6) }}>{e.numeri === false ? "→ " : `${i + 1}. `}{v.s}</div>
           ))}
         </div>
       );
@@ -155,12 +155,12 @@ function Elemento({ e, f }: { e: El; f: number }) {
     case "scontrino": {
       const righe = e.righe as { s: string; v: string; t: number; rosso?: boolean }[];
       return (
-        <div style={{ position: "absolute", left: 170, right: 170, top: e.y ?? 250, background: "#fffdf6", border: `5px solid ${LINEA}`, padding: "26px 34px 40px", boxShadow: ombra, transform: `translateY(${(1 - a) * -300}px) rotate(1.5deg)`, fontFamily: MONO }}>
-          <div style={{ textAlign: "center", fontWeight: 700, fontSize: 40, marginBottom: 14 }}>{e.titolo}</div>
+        <div style={{ position: "absolute", left: 90, right: 90, top: e.y ?? 250, background: "#fffdf6", border: `5px solid ${LINEA}`, padding: "26px 34px 40px", boxShadow: ombra, transform: `translateY(${(1 - a) * -300}px) rotate(1.5deg)`, fontFamily: MONO }}>
+          <div style={{ textAlign: "center", fontWeight: 700, fontSize: 48, marginBottom: 14 }}>{e.titolo}</div>
           {righe.map((r, i) => f >= r.t * FPS && (
-            <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 40, padding: "6px 0", borderBottom: "3px dotted #bbb", color: r.rosso ? ROSSO : LINEA, fontWeight: r.rosso ? 700 : 400 }}><span>{r.s}</span><span>{r.v}</span></div>
+            <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 50, padding: "6px 0", borderBottom: "3px dotted #bbb", color: r.rosso ? ROSSO : LINEA, fontWeight: r.rosso ? 700 : 400 }}><span>{r.s}</span><span>{r.v}</span></div>
           ))}
-          {e.tot && f >= e.tot.t * FPS && <div style={{ display: "flex", justifyContent: "space-between", fontSize: 56, fontWeight: 800, marginTop: 14, color: e.tot.rosso ? ROSSO : LINEA }}><span>{e.tot.s}</span><span>{e.tot.v}</span></div>}
+          {e.tot && f >= e.tot.t * FPS && <div style={{ display: "flex", justifyContent: "space-between", fontSize: 70, fontWeight: 800, marginTop: 14, color: e.tot.rosso ? ROSSO : LINEA }}><span>{e.tot.s}</span><span>{e.tot.v}</span></div>}
         </div>
       );
     }
@@ -169,15 +169,15 @@ function Elemento({ e, f }: { e: El; f: number }) {
       const max = Math.max(...voci.map((x) => x.v));
       return (
         <div style={{ position: "absolute", left: 70, right: 70, top: e.y ?? 290, ...box, padding: "26px 34px", opacity: Math.min(1, a * 2) }}>
-          {e.titolo && <div style={{ fontFamily: ANTON, fontSize: 58, textAlign: "center", marginBottom: 10 }}><Ev s={e.titolo} /></div>}
+          {e.titolo && <div style={{ fontFamily: ANTON, fontSize: 70, textAlign: "center", marginBottom: 10 }}><Ev s={e.titolo} /></div>}
           {voci.map((x, i) => {
             const p = ease(f, x.t * FPS, x.t * FPS + 18);
             return (
               <div key={i} style={{ margin: "14px 0", opacity: f >= x.t * FPS ? 1 : 0.15 }}>
-                <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 38 }}>{x.s}</div>
+                <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 46 }}>{x.s}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                  <div style={{ height: 54, width: `${(x.v / max) * 72 * p}%`, background: x.col === "rosso" ? ROSSO : x.col === "verde" ? VERDE : VIOLA, border: `4px solid ${LINEA}`, borderRadius: 10 }} />
-                  {f >= x.t * FPS && <div style={{ fontFamily: ANTON, fontSize: 52 }}>{euro(x.v * p)} €</div>}
+                  <div style={{ height: 64, width: `${(x.v / max) * 66 * p}%`, background: x.col === "rosso" ? ROSSO : x.col === "verde" ? VERDE : VIOLA, border: `4px solid ${LINEA}`, borderRadius: 10 }} />
+                  {f >= x.t * FPS && <div style={{ fontFamily: ANTON, fontSize: 64 }}>{euro(x.v * p)} €</div>}
                 </div>
               </div>
             );
@@ -188,8 +188,8 @@ function Elemento({ e, f }: { e: El; f: number }) {
     case "vs": {
       const lato = (s: string, v: string | undefined, col: string, i: number) => (
         <div style={{ flex: 1, ...box, background: col, padding: "20px 14px", textAlign: "center", transform: `translateX(${(1 - a) * (i ? 500 : -500)}px)` }}>
-          <div style={{ fontFamily: ANTON, fontSize: 56, color: "#fff", textTransform: "uppercase" }}>{s}</div>
-          {v && <div style={{ fontFamily: ANTON, fontSize: 84, color: GIALLO }}>{v}</div>}
+          <div style={{ fontFamily: ANTON, fontSize: 66, color: "#fff", textTransform: "uppercase" }}>{s}</div>
+          {v && <div style={{ fontFamily: ANTON, fontSize: 100, color: GIALLO }}>{v}</div>}
         </div>
       );
       return <div style={{ position: "absolute", left: 50, right: 50, top: e.y ?? 300, display: "flex", gap: 30, alignItems: "center" }}>
@@ -217,7 +217,7 @@ function Elemento({ e, f }: { e: El; f: number }) {
     case "raggi": {
       // raggi dietro a C (momento «wow»)
       return (
-        <div style={{ position: "absolute", left: 540 - 900, top: 1180 - 900, width: 1800, height: 1800, transform: `rotate(${(f - d) * 0.6}deg) scale(${a})`, opacity: 0.55 }}>
+        <div style={{ position: "absolute", left: 540 - 900, top: 1250 - 900, width: 1800, height: 1800, transform: `rotate(${(f - d) * 0.6}deg) scale(${a})`, opacity: 0.55 }}>
           <svg viewBox="-100 -100 200 200" width="100%" height="100%">{Array.from({ length: 16 }).map((_, i) => <path key={i} d={`M 0 0 L ${100 * Math.cos((i * 2 * Math.PI) / 16)} ${100 * Math.sin((i * 2 * Math.PI) / 16)} L ${100 * Math.cos(((i + 0.5) * 2 * Math.PI) / 16)} ${100 * Math.sin(((i + 0.5) * 2 * Math.PI) / 16)} Z`} fill={i % 2 ? GIALLO : "#fff3c4"} />)}</svg>
         </div>
       );
@@ -230,9 +230,9 @@ function Elemento({ e, f }: { e: El; f: number }) {
 // ---------------- HUD in alto ----------------
 function Contatore({ c, f, t0 }: { c: NonNullable<Beat["cont"]>; f: number; t0: number }) {
   return (
-    <div style={{ position: "absolute", top: 120, left: 40, display: "flex", alignItems: "center", gap: 14, background: "#fff", border: `5px solid ${LINEA}`, borderRadius: 18, padding: "8px 10px 8px 22px", boxShadow: "0 6px 0 rgba(36,27,47,0.9)" }}>
-      <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, color: LINEA }}>{c.label}</span>
-      <span style={{ fontFamily: ANTON, fontSize: 52, color: "#fff", background: c.val < 0 ? ROSSO : LINEA, borderRadius: 12, padding: "0 18px" }}>{euro(c.val, c.dec ?? 0)}{c.suf ?? " €"}</span>
+    <div style={{ position: "absolute", top: 110, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 16, background: "#fff", border: `6px solid ${LINEA}`, borderRadius: 20, padding: "8px 10px 8px 24px", boxShadow: "0 7px 0 rgba(36,27,47,0.9)" }}>
+      <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: LINEA }}>{c.label}</span>
+      <span style={{ fontFamily: ANTON, fontSize: 66, color: "#fff", background: c.val < 0 ? ROSSO : LINEA, borderRadius: 12, padding: "0 18px" }}>{euro(c.val, c.dec ?? 0)}{c.suf ?? " €"}</span>
     </div>
   );
 }
@@ -248,13 +248,12 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   const prec = R.beats[bi - 1];
   const fb = B.t * FPS;
   const k = ease(f, fb, fb + 7);
-  const posa = prec && prec.posa !== B.posa ? mixPosa(POSE[prec.posa], POSE[B.posa], k) : POSE[B.posa];
+  const posa = prec && prec.posa !== B.posa ? mixPosa(POSE[prec.posa], POSE[B.posa], molla(f, fb, 12)) : POSE[B.posa];
 
   // contatore: animato fra il valore precedente e questo
   const cAtt = B.cont ?? R.beats.slice(0, bi).reverse().find((b) => b.cont)?.cont ?? null;
   const cPrec = R.beats.slice(0, bi).reverse().find((b) => b.cont && b !== B)?.cont;
   const cont = cAtt && B.cont && cPrec ? { ...cAtt, val: cPrec.val + (cAtt.val - cPrec.val) * ease(f, fb, fb + 20) } : cAtt;
-  const chips = B.chips ?? R.beats.slice(0, bi).reverse().find((b) => b.chips)?.chips ?? [];
 
   // bocca: si muove solo quando parla C
   const parola = R.parole.find((p) => t >= p[0] && t < p[1] + 0.05);
@@ -263,15 +262,25 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   const blink = (f % 97) < 4 ? 1 : 0;
 
   // inquadratura di C
-  const posRaw = B.c ?? "centro";
-  const pos = largo && ["piccolo", "destra", "sinistra"].includes(posRaw) ? "centro" : posRaw;
-  const tgt = { centro: [540, 1700, 1], sinistra: [300, 1700, 0.9], destra: [790, 1700, 0.9], piccolo: [860, 1760, 0.62], grande: [540, 2300, 1.75], via: [540, 2600, 1] }[pos] ?? [540, 1700, 1];
-  const pPrec = prec ? (largo && ["piccolo", "destra", "sinistra"].includes(prec.c ?? "centro") ? "centro" : prec.c ?? "centro") : pos;
-  const pp = prec ? ({ centro: [540, 1700, 1], sinistra: [300, 1700, 0.9], destra: [790, 1700, 0.9], piccolo: [860, 1760, 0.62], grande: [540, 2300, 1.75], via: [540, 2600, 1] } as any)[pPrec] ?? tgt : tgt;
-  const cx = pp[0] + (tgt[0] - pp[0]) * k, cy = pp[1] + (tgt[1] - pp[1]) * k, cs = pp[2] + (tgt[2] - pp[2]) * k;
+  // C grande, a mezzo busto: «destra» e «sinistra» diventano «piccolo» (C di lato, in basso, quando c'è una grafica alta)
+  const norm = (c?: string) => { const x = c ?? "centro"; if (["destra", "sinistra"].includes(x)) return "piccolo"; return largo && x === "piccolo" ? "centro" : x; };
+  const INQ: Record<string, number[]> = { centro: [540, 2080, 1.3], piccolo: [880, 2120, 0.82], grande: [540, 2930, 2.15], via: [540, 3200, 1.3] };
+  const pos = norm(B.c);
+  const tgt = INQ[pos] ?? INQ.centro;
+  const kc = molla(f, fb, 14); // arriva con un piccolo rimbalzo
+  const pp = prec ? INQ[norm(prec.c)] ?? tgt : tgt;
+  let cx = pp[0] + (tgt[0] - pp[0]) * kc, cy = pp[1] + (tgt[1] - pp[1]) * kc;
+  const cs = pp[2] + (tgt[2] - pp[2]) * kc;
+  // cambio di scena: C entra di corsa da un lato
+  if (prec && prec.scena !== B.scena && pos !== "grande") cx += (1 - ease(f, fb, fb + 11)) * (bi % 2 ? 900 : -900);
   const H = 820 * cs;
-  const salto = Math.sin(Math.min(1, (f - fb) / 8) * Math.PI) * 18; // saltello a ogni cambio
-  const zoomCut = 1 + 0.035 * (1 - ease(f, fb, fb + 10));
+  const salto = Math.sin(Math.min(1, (f - fb) / 9) * Math.PI) * 26; // saltello a ogni cambio
+  // camera: ogni beat un'inquadratura diversa, con una lenta spinta in avanti e uno scossone sulle sorprese
+  const durB = Math.max(1, (B.fino - B.t) * FPS);
+  const zoomBase = pos === "grande" ? 1 : [1, 1.1, 1.04][bi % 3];
+  const zoomCut = zoomBase * (1 + 0.05 * Math.min(1, (f - fb) / durB)) * (1 + 0.06 * (1 - ease(f, fb, fb + 8)));
+  const scossa = B.espr === "shock" || B.el.some((e) => e.k === "flash" || e.k === "timbro") ? Math.exp(-(f - fb) / 6) : 0;
+  const shX = Math.sin(f * 2.3) * 22 * scossa, shY = Math.cos(f * 3.1) * 16 * scossa;
 
   const parolaMostra = R.parole.filter((p) => t >= p[0] - 0.02).slice(-1)[0];
   const parolaTesto = parolaMostra && t < parolaMostra[1] + 0.35 ? parolaMostra[2] : "";
@@ -279,22 +288,22 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   const fineVoce = R.fine;
   const outro = t > fineVoce;
 
-  const sfondoSfocato = B.el.some((e) => ["lista", "lavagna", "scontrino", "barre"].includes(e.k) && f >= e.t * FPS) ? 6 : 0;
+  // le mani non stanno mai ferme: piccoli gesti, più ampi quando parla C
+  const amp = parlaC ? 16 : 8;
+  const gesto = { ...posa, l: [posa.l[0] + Math.sin(f / 11) * amp * 0.6, posa.l[1] + Math.cos(f / 13) * amp * 0.5] as [number, number], r: [posa.r[0] + Math.sin(f / 7) * amp, posa.r[1] + Math.cos(f / 9) * amp] as [number, number] };
+  const conGrafica = B.el.some((e) => !["flash", "raggi", "emoji"].includes(e.k) && f >= e.t * FPS);
+  const sfondoSfocato = conGrafica ? 7 : 0;
   const personaggio = pos !== "via" && (
     <div style={{ position: "absolute", left: cx - H * 0.2778, top: cy - H - salto, width: H * 0.5556, height: H }}>
-      <PersonaggioC posa={posa} posaNome={k < 0.5 && prec ? prec.posa : B.posa} espr={B.espr} apre={apre} chiusi={blink} guarda={B.guarda ?? 0} respiro={Math.sin(f / 18)} saluto={f / 3} />
+      <PersonaggioC posa={gesto} posaNome={k < 0.5 && prec ? prec.posa : B.posa} espr={B.espr} apre={apre} chiusi={blink} guarda={B.guarda ?? 0} respiro={Math.sin(f / 18)} saluto={f / 3}
+        testa={Math.sin(f / 23) * 3 + (parlaC ? Math.sin(f / 5) * 4 : 0) + Math.sin(Math.min(1, (f - fb) / 10) * Math.PI) * (bi % 2 ? 7 : -7)} />
     </div>
   );
   const fondo = B.el.filter((e) => e.k === "raggi" || e.k === "sondaggio").map((e, i) => <Elemento key={`r${i}`} e={e} f={f} />);
   const elementi = B.el.filter((e) => e.k !== "raggi" && e.k !== "sondaggio").map((e, i) => <Elemento key={i} e={e} f={f} />);
   const parolaEl = parolaTesto && !outro ? (
-    <div style={{ position: "absolute", left: 0, right: 0, top: pos === "grande" ? 1460 : 1330, textAlign: "center" }}>
-      <span style={{ fontFamily: ANTON, fontSize: Math.min(128, 1500 / Math.max(3, parolaTesto.length)), color: parlaC ? "#fff" : GIALLO, WebkitTextStroke: `14px ${LINEA}`, paintOrder: "stroke fill", textTransform: "uppercase", letterSpacing: 1 }}>{parolaTesto}</span>
-    </div>
-  ) : null;
-  const chipsEl = chips.length > 0 && !outro ? (
-    <div style={{ position: "absolute", top: largo ? 120 : 205, left: 40, right: largo ? 880 : 40, display: "flex", gap: 10, flexWrap: "wrap" }}>
-      {chips.map((c, i) => <span key={i} style={{ fontFamily: INTER, fontWeight: 800, fontSize: 28, padding: "4px 14px", borderRadius: 30, border: `4px solid ${LINEA}`, background: c.no ? ROSSO : c.ok ? VERDE : "#fff", color: c.no || c.ok ? "#fff" : LINEA }}>{c.ok ? "✓ " : c.no ? "✗ " : ""}{c.t}</span>)}
+    <div style={{ position: "absolute", left: 0, right: 0, top: pos === "grande" ? 900 : 1540, textAlign: "center", transform: `scale(${1 + 0.25 * (1 - ease(f, parolaMostra[0] * FPS, parolaMostra[0] * FPS + 4))})` }}>
+      <span style={{ fontFamily: ANTON, fontSize: Math.min(140, 1600 / Math.max(3, parolaTesto.length)), color: parlaC ? "#fff" : GIALLO, WebkitTextStroke: `14px ${LINEA}`, paintOrder: "stroke fill", textTransform: "uppercase", letterSpacing: 1 }}>{parolaTesto}</span>
     </div>
   ) : null;
 
@@ -310,14 +319,13 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
           </div>
         </div>
         <div style={{ position: "absolute", left: 1080, top: 0, width: 840, height: 1080, overflow: "hidden", borderLeft: `8px solid ${LINEA}` }}>
-          <div style={{ position: "absolute", left: -120, top: -760, width: 1080, height: 1920, transform: `scale(${zoomCut})`, transformOrigin: "540px 1300px" }}>
+          <div style={{ position: "absolute", left: -120, top: -760, width: 1080, height: 1920, transform: `translate(${shX}px, ${shY}px) scale(${zoomCut})`, transformOrigin: "540px 1300px" }}>
             <Scena nome={B.scena} sfoca={0} />
             {personaggio}
             {parolaEl}
           </div>
         </div>
         {cont && !outro && <div style={{ position: "absolute", left: 0, top: -90, width: 1080, height: 300 }}><Contatore c={cont} f={f} t0={fb} /></div>}
-        {chipsEl}
         <div style={{ position: "absolute", top: 0, left: 0, height: 10, width: `${Math.min(1, t / fineVoce) * 100}%`, background: VIOLA }} />
         {t < 4 && <div style={{ position: "absolute", bottom: 20, left: 0, width: 1080, textAlign: "center", fontFamily: INTER, fontSize: 22, color: "rgba(36,27,47,0.75)" }}>simulazione · numeri arrotondati · voce AI · non è consulenza</div>}
         {outro && (
@@ -333,23 +341,22 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
 
   return (
     <AbsoluteFill style={{ background: "#f4ecdf", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${zoomCut})` }}>
+      <AbsoluteFill style={{ transform: `translate(${shX}px, ${shY}px) scale(${zoomCut})`, transformOrigin: `${cx}px 1250px` }}>
         <Scena nome={B.scena} sfoca={sfondoSfocato} />
+        {conGrafica && <AbsoluteFill style={{ background: "rgba(250,246,238,0.42)" }} />}
         {fondo}
         {personaggio}
-        {elementi}
       </AbsoluteFill>
+      <AbsoluteFill style={{ transform: `translate(${shX * 0.5}px, ${Math.sin(f / 20) * 6 + shY * 0.5}px)` }}>{elementi}</AbsoluteFill>
 
       {/* HUD */}
       {cont && !outro && <Contatore c={cont} f={f} t0={fb} />}
-      {chipsEl}
       <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: `${Math.min(1, t / fineVoce) * 100}%`, background: VIOLA }} />
-      <div style={{ position: "absolute", top: 130, right: 40, fontFamily: MONO, fontWeight: 700, fontSize: 26, color: LINEA, background: "rgba(255,255,255,0.85)", border: `4px solid ${LINEA}`, borderRadius: 12, padding: "4px 12px" }}>I CONTI DI C · #{R.n}</div>
 
       {/* parola gialla */}
       {parolaEl}
 
-      {t < 3.5 && <div style={{ position: "absolute", bottom: 250, left: 0, right: 0, textAlign: "center", fontFamily: INTER, fontSize: 24, color: "rgba(36,27,47,0.75)" }}>simulazione · numeri arrotondati · voce AI · non è consulenza</div>}
+      {t < 3.5 && <div style={{ position: "absolute", top: 205, left: 0, right: 0, textAlign: "center", fontFamily: INTER, fontSize: 24, color: "rgba(36,27,47,0.75)" }}>simulazione · numeri arrotondati · voce AI · non è consulenza</div>}
 
       {/* chiusura */}
       {outro && (

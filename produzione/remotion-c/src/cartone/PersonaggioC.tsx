@@ -24,14 +24,14 @@ export const POSE: Record<Posa, Mani> = {
   conserte: { l: [262, 452], r: [138, 446], bl: -1, br: -1 },
   indica: { l: [104, 548], r: [500, 300] },
   indica_su: { l: [104, 548], r: [330, 95] },
-  mani_testa: { l: [118, 150], r: [282, 150] },
+  mani_testa: { l: [130, 66], r: [270, 66] },
   spallucce: { l: [30, 420], r: [370, 420], spalle: -16, bl: -1, br: -1 },
   pollice: { l: [104, 548], r: [345, 360], br: -1 },
   fianchi: { l: [146, 520], r: [254, 520] },
-  mento: { l: [250, 470], r: [205, 262], bl: -1, br: -1 },
+  mento: { l: [250, 470], r: [204, 258], bl: -1, br: -1 },
   tasche: { l: [128, 575], r: [272, 575] },
   soldi: { l: [80, 380], r: [320, 380], bl: -1, br: -1 },
-  telefono: { l: [104, 548], r: [300, 250], br: -1 },
+  telefono: { l: [104, 548], r: [282, 160], br: -1 },
   saluto: { l: [104, 548], r: [355, 140] },
   legge: { l: [165, 410], r: [235, 410], bl: -1, br: -1 },
   presenta: { l: [104, 548], r: [440, 420], br: -1 },
@@ -103,48 +103,66 @@ const Palmo = () => (
   </g>
 );
 
+// occhi: palpebra calata (sguardo impassibile di C), iride grigio-azzurra
+const PALPEBRA: Record<Espr, number> = { normale: 0.42, sicuro: 0.5, furbo: 0.62, arrabbiato: 0.45, triste: 0.38, dubbio: 0.3, shock: 0, felice: 0 };
 function Occhi({ e, guarda, chiusi }: { e: Espr; guarda: number; chiusi: number }) {
-  const big = e === "shock" ? 1.3 : 1;
-  const px = guarda * 6 + (e === "dubbio" ? 6 : 0);
+  const uid = React.useId().replace(/:/g, "");
+  const big = e === "shock" ? 1.35 : 1;
+  const px = guarda * 4 + (e === "dubbio" ? 4 : 0);
   const occhio = (cx: number, lato: number) => {
-    if (e === "felice") return <path key={cx} d={`M ${cx - 16} 176 Q ${cx} 156 ${cx + 16} 176`} fill="none" stroke={LINEA} strokeWidth={7} strokeLinecap="round" />;
-    const ry = 19 * big * (1 - chiusi * 0.92) * (e === "furbo" ? 0.55 : 1);
+    if (e === "felice" && chiusi < 0.5) return <path key={cx} d={`M ${cx - 13} 180 Q ${cx} 166 ${cx + 13} 180`} fill="none" stroke={LINEA} strokeWidth={6} strokeLinecap="round" />;
+    const rx = 14 * big, ry = 11 * big;
+    let lid = Math.max(PALPEBRA[e], chiusi);
+    if (e === "dubbio" && lato < 0) lid = 0.55;
+    const top = 178 - ry, h = 2 * ry * lid;
+    const inclina = e === "arrabbiato" ? -lato * 6 : e === "triste" ? lato * 5 : 0;
     return (
       <g key={cx}>
-        <ellipse cx={cx} cy={172} rx={16 * big} ry={Math.max(1.5, ry)} fill="#fff" stroke={LINEA} strokeWidth={5} />
-        {chiusi < 0.6 && <circle cx={cx + px} cy={174 + (e === "furbo" ? 3 : 0)} r={e === "shock" ? 5 : 7.5} fill={LINEA} />}
-        {chiusi < 0.6 && <circle cx={cx + px + 2.5} cy={170} r={2.2} fill="#fff" />}
+        <clipPath id={`o${uid}${lato}`}><ellipse cx={cx} cy={178} rx={rx} ry={ry} /></clipPath>
+        <ellipse cx={cx} cy={178} rx={rx} ry={ry} fill="#fff" />
+        <g clipPath={`url(#o${uid}${lato})`}>
+          <circle cx={cx + px} cy={179} r={7.5 * (e === "shock" ? 0.8 : 1)} fill="#6f8296" />
+          <circle cx={cx + px} cy={179} r={3.6} fill={LINEA} />
+          <circle cx={cx + px + 2.5} cy={176} r={1.8} fill="#fff" />
+          {lid > 0.01 && <path d={`M ${cx - rx - 2} ${top - 4} L ${cx + rx + 2} ${top - 4} L ${cx + rx + 2} ${top + h + inclina} L ${cx - rx - 2} ${top + h - inclina} Z`} fill={PELLE} />}
+          {lid > 0.01 && <path d={`M ${cx - rx - 2} ${top + h - inclina} L ${cx + rx + 2} ${top + h + inclina}`} stroke={LINEA} strokeWidth={4} />}
+        </g>
+        <ellipse cx={cx} cy={178} rx={rx} ry={ry} fill="none" stroke={LINEA} strokeWidth={4} />
+        {/* occhiaie leggere */}
+        <path d={`M ${cx - 11} ${192 * 1 + (big - 1) * 10} Q ${cx} 197 ${cx + 11} ${192 + (big - 1) * 10}`} fill="none" stroke={PELLE_OMBRA} strokeWidth={3} strokeLinecap="round" />
       </g>
     );
   };
-  return <g>{occhio(168, -1)}{occhio(232, 1)}</g>;
+  return <g>{occhio(176, -1)}{occhio(224, 1)}</g>;
 }
 
+// sopracciglia folte e dritte
 function Sopracciglia({ e }: { e: Espr }) {
-  const s = { stroke: LINEA, strokeWidth: 8, strokeLinecap: "round" as const, fill: "none" };
+  const s = { stroke: "#2a2230", strokeWidth: 10, strokeLinecap: "round" as const, fill: "none" };
   switch (e) {
-    case "arrabbiato": return <g><path d="M 150 140 L 184 154" {...s} /><path d="M 250 140 L 216 154" {...s} /></g>;
-    case "shock": return <g><path d="M 150 134 Q 168 124 186 134" {...s} /><path d="M 214 134 Q 232 124 250 134" {...s} /></g>;
-    case "triste": return <g><path d="M 152 152 L 184 142" {...s} /><path d="M 248 152 L 216 142" {...s} /></g>;
-    case "dubbio": return <g><path d="M 152 146 L 184 146" {...s} /><path d="M 214 138 Q 232 128 250 140" {...s} /></g>;
-    case "furbo": return <g><path d="M 152 150 L 184 146" {...s} /><path d="M 214 140 Q 232 132 250 142" {...s} /></g>;
-    default: return <g><path d="M 152 146 Q 168 140 184 146" {...s} /><path d="M 216 146 Q 232 140 248 146" {...s} /></g>;
+    case "arrabbiato": return <g><path d="M 158 148 L 192 160" {...s} /><path d="M 242 148 L 208 160" {...s} /></g>;
+    case "shock": return <g><path d="M 158 140 Q 175 130 192 140" {...s} /><path d="M 208 140 Q 225 130 242 140" {...s} /></g>;
+    case "triste": return <g><path d="M 160 160 L 192 150" {...s} /><path d="M 240 160 L 208 150" {...s} /></g>;
+    case "dubbio": return <g><path d="M 160 158 L 192 158" {...s} /><path d="M 208 146 Q 225 136 242 148" {...s} /></g>;
+    case "furbo": return <g><path d="M 160 156 L 192 154" {...s} /><path d="M 208 148 Q 225 140 242 150" {...s} /></g>;
+    default: return <g><path d="M 158 154 L 192 157" {...s} /><path d="M 208 157 L 242 154" {...s} /></g>;
   }
 }
 
 function Bocca({ e, apre }: { e: Espr; apre: number }) {
   if (apre > 0.05 || e === "shock") {
     const a = e === "shock" ? Math.max(0.8, apre) : apre;
-    return <ellipse cx={200} cy={246} rx={14 + a * 6} ry={4 + a * 15} fill="#5a1f2a" stroke={LINEA} strokeWidth={5} />;
+    return <ellipse cx={200} cy={272 + a * 4} rx={11 + a * 5} ry={3 + a * 12} fill="#5a1f2a" stroke={LINEA} strokeWidth={4} />;
   }
-  if (e === "felice" || e === "sicuro" || e === "furbo") return <path d={e === "furbo" ? "M 186 244 Q 206 256 222 238" : "M 180 240 Q 200 262 220 240"} fill={e === "felice" ? "#5a1f2a" : "none"} stroke={LINEA} strokeWidth={6} strokeLinecap="round" />;
-  if (e === "triste" || e === "arrabbiato") return <path d="M 184 254 Q 200 240 216 254" fill="none" stroke={LINEA} strokeWidth={6} strokeLinecap="round" />;
-  return <path d="M 188 246 L 212 246" stroke={LINEA} strokeWidth={6} strokeLinecap="round" />;
+  if (e === "felice") return <path d="M 184 268 Q 200 286 216 268 Z" fill="#5a1f2a" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />;
+  if (e === "furbo" || e === "sicuro") return <path d={e === "furbo" ? "M 188 272 Q 204 278 216 266" : "M 186 270 Q 200 278 214 270"} fill="none" stroke={LINEA} strokeWidth={5} strokeLinecap="round" />;
+  if (e === "triste" || e === "arrabbiato") return <path d="M 188 278 Q 200 268 212 278" fill="none" stroke={LINEA} strokeWidth={5} strokeLinecap="round" />;
+  return <path d="M 190 273 L 210 273" stroke={LINEA} strokeWidth={5} strokeLinecap="round" />;
 }
 
 export const PersonaggioC: React.FC<{
-  posa: Mani; posaNome: Posa; espr: Espr; apre?: number; chiusi?: number; guarda?: number; respiro?: number; saluto?: number;
-}> = ({ posa, posaNome, espr, apre = 0, chiusi = 0, guarda = 0, respiro = 0, saluto = 0 }) => {
+  posa: Mani; posaNome: Posa; espr: Espr; apre?: number; chiusi?: number; guarda?: number; respiro?: number; saluto?: number; testa?: number;
+}> = ({ posa, posaNome, espr, apre = 0, chiusi = 0, guarda = 0, respiro = 0, saluto = 0, testa = 0 }) => {
   const sp = posa.spalle ?? 0;
   const sL: [number, number] = [SPALLA_L[0], SPALLA_L[1] + sp];
   const sR: [number, number] = [SPALLA_R[0], SPALLA_R[1] + sp];
@@ -185,33 +203,42 @@ export const PersonaggioC: React.FC<{
           </g>
         )}
       </g>
-      {/* collo lungo */}
-      <rect x={178} y={236} width={44} height={110} rx={14} fill={PELLE} stroke={LINEA} strokeWidth={SW} />
-      <rect x={181} y={300} width={38} height={14} fill={PELLE_OMBRA} opacity={0.6} />
-      {/* testa */}
-      <g transform={`translate(0 ${sp * 0.6})`}>
-        {/* orecchie a sventola */}
-        <ellipse cx={106} cy={190} rx={32} ry={44} transform="rotate(-14 106 190)" fill={PELLE} stroke={LINEA} strokeWidth={SW} />
-        <ellipse cx={108} cy={192} rx={14} ry={24} transform="rotate(-14 108 192)" fill={PELLE_OMBRA} />
-        <ellipse cx={294} cy={190} rx={32} ry={44} transform="rotate(14 294 190)" fill={PELLE} stroke={LINEA} strokeWidth={SW} />
-        <ellipse cx={292} cy={192} rx={14} ry={24} transform="rotate(14 292 192)" fill={PELLE_OMBRA} />
-        {/* viso */}
-        <path d="M 116 160 Q 116 70 200 66 Q 284 70 284 160 L 282 206 Q 276 276 200 282 Q 124 276 118 206 Z" fill={PELLE} stroke={LINEA} strokeWidth={SW} />
-        <ellipse cx={150} cy={214} rx={16} ry={9} fill="#f09a8a" opacity={0.45} />
-        <ellipse cx={250} cy={214} rx={16} ry={9} fill="#f09a8a" opacity={0.45} />
-        {/* caschetto a scodella */}
-        <path d="M 104 178 Q 96 44 200 40 Q 304 44 296 178 L 282 178 Q 280 136 262 128 L 138 128 Q 120 136 118 178 Z" fill={CAPELLI} stroke={LINEA} strokeWidth={SW} strokeLinejoin="round" />
-        <path d="M 138 128 L 262 128" stroke={CAPELLI_SCURO} strokeWidth={5} />
-        {[150, 175, 200, 225, 250].map((x) => <path key={x} d={`M ${x} 128 L ${x + 3} 106`} stroke={CAPELLI_SCURO} strokeWidth={3} opacity={0.7} />)}
-        <path d="M 140 70 Q 180 52 226 58" fill="none" stroke="#c7b6ff" strokeWidth={9} strokeLinecap="round" opacity={0.8} />
+      {/* collo lunghissimo, con pomo d'Adamo */}
+      <path d="M 184 236 L 182 346 L 218 346 L 216 236 Z" fill={PELLE} stroke={LINEA} strokeWidth={SW} strokeLinejoin="round" />
+      <path d="M 196 282 Q 203 290 198 300" fill="none" stroke={PELLE_OMBRA} strokeWidth={4} strokeLinecap="round" />
+      <path d="M 185 250 Q 200 262 215 250" fill="none" stroke={PELLE_OMBRA} strokeWidth={5} opacity={0.7} />
+      {/* testa (alzata: il collo resta lungo come nella foto di C) */}
+      <g transform={`translate(0 ${-70 + sp * 0.6}) rotate(${testa} 200 310)`}>
+        {/* orecchie enormi a sventola */}
+        {[-1, 1].map((l) => (
+          <g key={l} transform={`translate(${200 + l * 74} 188) rotate(${l * 24}) scale(${l} 1)`}>
+            <path d="M 0 -30 Q 34 -66 58 -36 Q 74 -10 60 22 Q 46 52 10 40 Z" fill={PELLE} stroke={LINEA} strokeWidth={SW} strokeLinejoin="round" />
+            <path d="M 12 -18 Q 38 -46 50 -24 Q 58 -4 46 16 Q 36 30 16 26" fill="none" stroke={PELLE_OMBRA} strokeWidth={7} strokeLinecap="round" />
+          </g>
+        ))}
+        {/* viso lungo e stretto */}
+        <path d="M 140 118 Q 140 58 200 56 Q 260 58 260 118 L 262 206 Q 258 272 228 300 Q 200 318 172 300 Q 142 272 138 206 Z" fill={PELLE} stroke={LINEA} strokeWidth={SW} strokeLinejoin="round" />
+        {/* lati rasati */}
+        <path d="M 142 150 Q 140 100 150 84 L 160 84 L 156 150 Z" fill="#8f7f86" opacity={0.35} />
+        <path d="M 258 150 Q 260 100 250 84 L 240 84 L 244 150 Z" fill="#8f7f86" opacity={0.35} />
+        {/* zigomi e mento */}
+        <path d="M 150 222 Q 156 240 166 246" fill="none" stroke={PELLE_OMBRA} strokeWidth={4} strokeLinecap="round" />
+        <path d="M 250 222 Q 244 240 234 246" fill="none" stroke={PELLE_OMBRA} strokeWidth={4} strokeLinecap="round" />
+        {/* caschetto viola a scodella: piccolo, in cima, frangia tagliata dritta */}
+        <path d="M 124 114 Q 118 48 200 42 Q 282 48 276 114 Z" fill={CAPELLI} stroke={LINEA} strokeWidth={SW} strokeLinejoin="round" />
+        {[150, 176, 224, 250].map((x) => <path key={x} d={`M ${x} 112 L ${x + (x - 200) * 0.08} ${x < 160 || x > 240 ? 76 : 62}`} stroke={CAPELLI_SCURO} strokeWidth={2} opacity={0.3} />)}
+        <path d="M 126 112 L 274 112" stroke={CAPELLI_SCURO} strokeWidth={5} />
+        <path d="M 150 64 Q 190 50 240 56" fill="none" stroke="#c7b6ff" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+        {/* neo sulla fronte */}
+        <circle cx={212} cy={134} r={4.5} fill="#3b2a2a" />
         <Sopracciglia e={espr} />
         <Occhi e={espr} guarda={guarda} chiusi={chiusi} />
-        {/* naso */}
-        <path d="M 200 182 Q 188 212 196 218 Q 204 222 210 214" fill="none" stroke={LINEA} strokeWidth={5} strokeLinecap="round" />
+        {/* naso lungo */}
+        <path d="M 198 170 L 192 226 Q 194 236 204 234 Q 212 232 210 226" fill="none" stroke={LINEA} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
         <Bocca e={espr} apre={apre} />
-        {/* baffoni */}
+        {/* baffoni a manubrio */}
         <g transform={`translate(0 ${-apre * 3})`}>
-          <path d="M 200 226 Q 176 214 152 222 Q 128 230 120 220 Q 122 246 150 244 Q 180 242 200 234 Q 220 242 250 244 Q 278 246 280 220 Q 272 230 248 222 Q 224 214 200 226 Z" fill="#0b0a10" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M 200 244 Q 186 232 166 236 Q 146 240 138 262 Q 136 272 128 274 Q 146 280 154 262 Q 164 254 182 258 Q 194 260 200 254 Q 206 260 218 258 Q 236 254 246 262 Q 254 280 272 274 Q 264 272 262 262 Q 254 240 234 236 Q 214 232 200 244 Z" fill="#141018" stroke={LINEA} strokeWidth={3.5} strokeLinejoin="round" />
         </g>
       </g>
       {davanti && braccioL}

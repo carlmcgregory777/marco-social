@@ -53,7 +53,7 @@ def rimasti(nome_chiave):
     return s["character_limit"] - s["character_count"]
 
 
-def tts(testo, voce, cart, velocita=1.08):
+def tts(testo, voce, cart, velocita=1.16):  # 02/12: ritmo più veloce (Marco: troppo lenti)
     """Genera (o prende dalla cache) l'audio di un gruppo. Ritorna (wav float32, inizi dei caratteri)."""
     vid, nk = voce
     h = hashlib.sha1(f"{vid}|{MODELLO}|{velocita}|{testo}".encode()).hexdigest()[:12]
@@ -110,7 +110,7 @@ def costruisci(R, n):
         testo = " ".join(pezzi)
         if g["chi"] == "c":
             try:
-                a, st, en = tts(testo, VOCE_C, cart, velocita=1.0)
+                a, st, en = tts(testo, VOCE_C, cart, velocita=1.06)
             except Exception as ex:
                 # niente voce sostitutiva per C (Marco: la voce di C non cambia mai): silenzio provvisorio, da rifare
                 print("  Julian non disponibile:", ex, "→ battuta PROVVISORIA muta:", testo)
@@ -134,7 +134,7 @@ def costruisci(R, n):
             for m in re.finditer(r"\S+", pulito):
                 k0, k1 = off + m.start(), off + m.end() - 1
                 parole.append([round(base + st[k0], 3), round(base + en[min(len(en) - 1, k1)], 3), m.group(0).strip(".,:;!?«»\"'"), 1 if g["chi"] == "c" else 0])
-        cursore = len(voce_tot) / SR + (0.3 if g["chi"] == "c" else 0.18)
+        cursore = len(voce_tot) / SR + (0.15 if g["chi"] == "c" else 0.07)
     # sottotitoli: numeri in cifre
     tmp = [[p[0], p[2], p[3]] for p in parole]
     vis = mostra([[x[0], x[1], x[2]] for x in tmp])
