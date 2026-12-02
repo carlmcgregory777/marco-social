@@ -1,4 +1,6 @@
 import { Composition } from "remotion";
+import { ContiC, CoverContiC, durataContiC } from "./ContiC";
+import { DATI_CONTIC } from "./contic-dati";
 import { R8 } from "./R8";
 import { R9 } from "./R9";
 import { ALGORY1 } from "./ALGORY1";
@@ -53,6 +55,12 @@ import { P2V3, DURATA_P2V3 } from "./P2V3";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {Object.keys(DATI_CONTIC).map((id) => (
+        <Composition key={id} id={`CONTIC-${id}`} component={ContiC} durationInFrames={durataContiC(id)} fps={30} width={1080} height={1920} defaultProps={{ id }} />
+      ))}
+      {Object.keys(DATI_CONTIC).map((id) => (
+        <Composition key={`c${id}`} id={`CONTICCOVER-${id}`} component={CoverContiC} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ id }} />
+      ))}
       <Composition id="L0" component={L0} durationInFrames={DURATA_L0} fps={30} width={1920} height={1080} />
       <Composition id="P1HORMOZI" component={P1HORMOZI} durationInFrames={DURATA_P1HORMOZI} fps={30} width={1920} height={1080} />
       <Composition id="P1REEL" component={P1REEL} durationInFrames={DURATA_P1REEL} fps={30} width={1080} height={1920} />

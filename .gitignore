@@ -17,3 +17,8 @@ produzione/remotion-c/public/
 produzione/remotion-c/build-*/
 produzione/remotion-c/public-*/
 *.webm
+
+# Local Netlify folder
+.netlify
+
+produzione/conti-di-c/finale/

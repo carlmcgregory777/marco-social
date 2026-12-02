@@ -403,3 +403,8 @@ Aggiornare a ogni pubblicazione. Publora: solo `instagram-17841457719707733`.
 - Fatto: descrizione e parole chiave del canale, impostazioni predefinite dei caricamenti, playlist Favorites in privato, 3 playlist tematiche nella home, MI PRESENTO rinominato «10 anni di trading in 12 lezioni: risparmi bruciati, prop firm e cosa ho capito», riga SEO in cima alla descrizione del film P2.
 - Short prop firm diradati: restano 25/11, 28/11, 01/12; spostati a 4, 7, 10, 13, 16, 19 dicembre alle 18:00. Buchi da riempire con Short sui soldi: 26, 27, 29, 30 novembre e 2 dicembre.
 - Prossimo video lungo: tema soldi degli italiani (busta paga 2027, pensione, TFR, ISEE), non prop firm.
+
+## 02/12/2026: I Conti di C (format a costo zero) — pronti in bozza, NON programmati
+- 10 reel K1-K10 (caffè, pranzo, abbonamenti, palestra, sigarette, revolving, maxi rata auto, mutuo 20/30 anni, soldi fermi, 100 €/mese a 25 vs 35 anni) in produzione/conti-di-c.
+- Bloccati solo dalla voce: ElevenLabs ha 278 caratteri fino al reset del 04/12 22:09 (ne servono ~10.300).
+- Calendario 05/12-14/12 alle 12:30 su IG (web), YouTube Shorts (Studio), TikTok (Publora, 3 alla volta). Didascalie in produzione/conti-di-c/PUBBLICAZIONE.md.
