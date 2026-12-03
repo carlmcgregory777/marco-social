@@ -230,9 +230,9 @@ function Elemento({ e, f }: { e: El; f: number }) {
 // ---------------- HUD in alto ----------------
 function Contatore({ c, f, t0 }: { c: NonNullable<Beat["cont"]>; f: number; t0: number }) {
   return (
-    <div style={{ position: "absolute", top: 110, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 16, background: "#fff", border: `6px solid ${LINEA}`, borderRadius: 20, padding: "8px 10px 8px 24px", boxShadow: "0 7px 0 rgba(36,27,47,0.9)" }}>
+    <div style={{ position: "absolute", top: 110, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 16, whiteSpace: "nowrap", background: "#fff", border: `6px solid ${LINEA}`, borderRadius: 20, padding: "8px 10px 8px 24px", boxShadow: "0 7px 0 rgba(36,27,47,0.9)" }}>
       <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: LINEA }}>{c.label}</span>
-      <span style={{ fontFamily: ANTON, fontSize: 66, color: "#fff", background: c.val < 0 ? ROSSO : LINEA, borderRadius: 12, padding: "0 18px" }}>{euro(c.val, c.dec ?? 0)}{c.suf ?? " €"}</span>
+      <span style={{ fontFamily: ANTON, fontSize: 66, color: "#fff", background: c.val < 0 ? ROSSO : LINEA, borderRadius: 12, padding: "0 18px", whiteSpace: "nowrap" }}>{euro(c.val, c.dec ?? 0)}{c.suf ?? " €"}</span>
     </div>
   );
 }
@@ -270,6 +270,18 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   const kc = molla(f, fb, 14); // arriva con un piccolo rimbalzo
   const pp = prec ? INQ[norm(prec.c)] ?? tgt : tgt;
   let cx = pp[0] + (tgt[0] - pp[0]) * kc, cy = pp[1] + (tgt[1] - pp[1]) * kc;
+  // 03/12 Marco: «troppo statico» → dentro ogni beat la camera taglia ogni ~1,7 s (stacco secco),
+  // C si sposta di lato a ogni taglio, e sulle parole con numeri c'è un colpo di zoom
+  const TAGLIO = 1.7 * FPS;
+  const sc = Math.floor(Math.max(0, f - fb) / TAGLIO);
+  const fsc = fb + sc * TAGLIO;
+  const INQUADRI = [{ z: 1, dx: 0 }, { z: 1.22, dx: -70 }, { z: 1.1, dx: 90 }, { z: 1.38, dx: 0 }, { z: 1.06, dx: -110 }];
+  const iq = INQUADRI[(bi * 2 + sc) % INQUADRI.length];
+  const iqPrec = INQUADRI[(bi * 2 + sc - 1 + INQUADRI.length) % INQUADRI.length];
+  const kq = sc === 0 ? 1 : molla(f, fsc, 6);
+  const ridotto = pos === "grande" ? 0.35 : 1;
+  const zoomTaglio = 1 + ((sc === 0 ? 1 : iqPrec.z + (iq.z - iqPrec.z) * kq) - 1) * ridotto;
+  if (pos !== "via") cx += ((sc === 0 ? 0 : iqPrec.dx + (iq.dx - iqPrec.dx) * kq) + Math.sin(f / 37) * 35) * ridotto;
   const cs = pp[2] + (tgt[2] - pp[2]) * kc;
   // cambio di scena: C entra di corsa da un lato
   if (prec && prec.scena !== B.scena && pos !== "grande") cx += (1 - ease(f, fb, fb + 11)) * (bi % 2 ? 900 : -900);
@@ -278,7 +290,9 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   // camera: ogni beat un'inquadratura diversa, con una lenta spinta in avanti e uno scossone sulle sorprese
   const durB = Math.max(1, (B.fino - B.t) * FPS);
   const zoomBase = pos === "grande" ? 1 : [1, 1.1, 1.04][bi % 3];
-  const zoomCut = zoomBase * (1 + 0.05 * Math.min(1, (f - fb) / durB)) * (1 + 0.06 * (1 - ease(f, fb, fb + 8)));
+  const parolaOra = R.parole.find((p) => t >= p[0] && t < p[1] + 0.1);
+  const pugno = parolaOra && /[0-9€%]/.test(parolaOra[2]) ? 1 + 0.07 * (1 - ease(f, parolaOra[0] * FPS, parolaOra[0] * FPS + 10)) : 1;
+  const zoomCut = zoomBase * zoomTaglio * pugno * (1 + 0.05 * Math.min(1, (f - fb) / durB)) * (1 + 0.06 * (1 - ease(f, fb, fb + 8))) * (sc > 0 ? 1 + 0.04 * (1 - ease(f, fsc, fsc + 6)) : 1);
   const scossa = B.espr === "shock" || B.el.some((e) => e.k === "flash" || e.k === "timbro") ? Math.exp(-(f - fb) / 6) : 0;
   const shX = Math.sin(f * 2.3) * 22 * scossa, shY = Math.cos(f * 3.1) * 16 * scossa;
 
@@ -341,7 +355,7 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
 
   return (
     <AbsoluteFill style={{ background: "#f4ecdf", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `translate(${shX}px, ${shY}px) scale(${zoomCut})`, transformOrigin: `${cx}px 1250px` }}>
+      <AbsoluteFill style={{ transform: `translate(${shX}px, ${shY}px) scale(${zoomCut})`, transformOrigin: `${cx}px ${Math.max(700, cy - H * 0.78)}px` }}>
         <Scena nome={B.scena} sfoca={sfondoSfocato} />
         {conGrafica && <AbsoluteFill style={{ background: "rgba(250,246,238,0.42)" }} />}
         {fondo}
@@ -356,7 +370,7 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
       {/* parola gialla */}
       {parolaEl}
 
-      {t < 3.5 && <div style={{ position: "absolute", top: 205, left: 0, right: 0, textAlign: "center", fontFamily: INTER, fontSize: 24, color: "rgba(36,27,47,0.75)" }}>simulazione · numeri arrotondati · voce AI · non è consulenza</div>}
+      {t < 3.5 && <div style={{ position: "absolute", top: 1860, left: 0, right: 0, textAlign: "center", fontFamily: INTER, fontSize: 24, color: "rgba(36,27,47,0.75)" }}>simulazione · numeri arrotondati · voce AI · non è consulenza</div>}
 
       {/* chiusura */}
       {outro && (
