@@ -27,11 +27,12 @@ VARIANTI = [
     (62, 112, [0, 5, 3, 4], [(0, 0), (1, 2), (2, 4), (4, 7), (6, 5), (8, 4), (11, 2), (13, 4)]),
     (65, 104, [0, 3, 4, 0], [(0, 2), (2, 4), (4, 2), (5, 1), (6, 0), (8, 4), (10, 5), (12, 4)]),
 ]
-SCALA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
+SCALA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21]
 
 
 def triade(ton, grado):
-    return [ton + SCALA[grado], ton + SCALA[grado + 2], ton + SCALA[grado + 4]]
+    # 07/12: accordi con la settima (suono meno banale, più «lo-fi/funk»)
+    return [ton + SCALA[grado], ton + SCALA[grado + 2], ton + SCALA[grado + 4], ton + SCALA[grado + 6]]
 
 
 def base(dur, var=0):
@@ -46,19 +47,19 @@ def base(dur, var=0):
         sez = 0 if b < 2 else (1 if b % 8 < 6 else 2)   # intro leggera, poi pieno, ogni 8 battute un respiro
         # batteria
         for k in range(8):
-            tk = t0 + k * ott
+            tk = t0 + k * ott + (0.09 * ott if k % 2 else 0)   # swing
             if sez and k in (0, 4):
                 metti(buf, cassa(0.3, 0.55), tk)
             if sez and k in (2, 6):
                 metti(buf, clap(), tk, 0.45)
             metti(buf, hat(k % 2 == 1 and sez == 1), tk + (0.012 if k % 2 else 0), 0.55)
         # basso saltellante (tonica e quinta)
-        for k, nota in ((0, acc[0] - 24), (3, acc[0] - 24), (4, acc[2] - 24), (6, acc[0] - 12)):
+        for k, nota in ((0, acc[0] - 24), (1.5, acc[0] - 12), (3, acc[0] - 24), (4.5, acc[2] - 24), (6, acc[3] - 24), (7, acc[0] - 12)):  # basso funky sincopato
             metti(buf, basso(nota, ott * 0.9), t0 + k * ott, 0.55 if sez else 0.3)
         # pizzicato sugli accordi in levare
         for k in (1, 3, 5, 7):
             for nota in acc:
-                metti(buf, pluck(nota + 12, 0.12), t0 + k * ott, 0.55)
+                metti(buf, pluck(nota + 12, 0.12), t0 + k * ott + 0.09 * ott, 0.5)
         metti(buf, pad(acc, battuta), t0, 0.8)
         # melodia di marimba (non in tutte le battute: lascia spazio alla voce)
         if b % 2 == 0 or sez == 2:

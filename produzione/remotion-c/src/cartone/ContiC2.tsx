@@ -292,7 +292,8 @@ export const ContiC2: React.FC<{ id: string; largo?: boolean }> = ({ id, largo =
   const zoomBase = pos === "grande" ? 1 : [1, 1.1, 1.04][bi % 3];
   const parolaOra = R.parole.find((p) => t >= p[0] && t < p[1] + 0.1);
   const pugno = parolaOra && /[0-9€%]/.test(parolaOra[2]) ? 1 + 0.07 * (1 - ease(f, parolaOra[0] * FPS, parolaOra[0] * FPS + 10)) : 1;
-  const zoomCut = zoomBase * zoomTaglio * pugno * (1 + 0.05 * Math.min(1, (f - fb) / durB)) * (1 + 0.06 * (1 - ease(f, fb, fb + 8))) * (sc > 0 ? 1 + 0.04 * (1 - ease(f, fsc, fsc + 6)) : 1);
+  const fermo = B.el.some((e) => e.k === "sondaggio"); // il sondaggio sta nel palco: niente zoom, sennò la domanda finisce sotto il contatore
+  const zoomCut = fermo ? 1 : zoomBase * zoomTaglio * pugno * (1 + 0.05 * Math.min(1, (f - fb) / durB)) * (1 + 0.06 * (1 - ease(f, fb, fb + 8))) * (sc > 0 ? 1 + 0.04 * (1 - ease(f, fsc, fsc + 6)) : 1);
   const scossa = B.espr === "shock" || B.el.some((e) => e.k === "flash" || e.k === "timbro") ? Math.exp(-(f - fb) / 6) : 0;
   const shX = Math.sin(f * 2.3) * 22 * scossa, shY = Math.cos(f * 3.1) * 16 * scossa;
 

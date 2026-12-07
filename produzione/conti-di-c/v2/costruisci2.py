@@ -207,22 +207,39 @@ def mix(R, n, voce, beats, fine, cart):
     # 03/12: musica ben udibile (-17 dB sotto la voce, -10 dB nelle pause), prima era -25 e non si sentiva
     env = media(np.abs(v), int(SR * 0.25))
     att = media(np.where(env > 0.01, 10 ** (-17 / 20), 10 ** (-10 / 20)).astype(np.float32), int(SR * 0.2))
+    # 07/12 Marco: «suoni di transizione e montaggio che si usano di più su Instagram», video dinamico
+    if not (SFX_DIR / "scratch.wav").exists():
+        subprocess.run([sys.executable, str(QUI / "sfx_extra.py"), str(SFX_DIR)], check=True, capture_output=True)
     sfx = np.zeros(L, np.float32)
+    stop = np.ones(L, np.float32)          # «music stop»: la base si ferma sotto le battute di C
+    metti_sfx(sfx, suono("bassdrop"), 0.0, 0.55)   # colpo sul gancio
     prec = None
-    for b in beats:
+    cambi = 0
+    for j, b in enumerate(beats):
         if prec is not None:
-            metti_sfx(sfx, suono("whoosh" if b["scena"] != prec["scena"] else "swish"), b["t"] - 0.12, 0.5)
+            if b["scena"] != prec["scena"]:
+                metti_sfx(sfx, suono(["whoosh", "shutter", "glitch"][cambi % 3]), b["t"] - 0.12, 0.5)
+                cambi += 1
+            elif not b.get("parla"):
+                metti_sfx(sfx, suono("swish"), b["t"] - 0.08, 0.4)
+        if b.get("parla") and not (prec or {}).get("parla"):
+            metti_sfx(sfx, suono("scratch"), b["t"] - 0.35, 0.45)
+            i0, i1 = int((b["t"] - 0.1) * SR), int(b["fino"] * SR)
+            stop[max(0, i0):i1] = 0.12
         if b.get("cont") and (prec is None or b["cont"] != prec.get("cont")):
-            metti_sfx(sfx, suono("ding"), b["t"] + 0.1, 0.45)
+            metti_sfx(sfx, suono("kaching"), b["t"] + 0.1, 0.5)
         for e in b["el"]:
-            nome, g = {"timbro": ("impact", 0.7), "flash": ("boom", 0.6), "emoji": ("pop", 0.6), "cartello": ("pop", 0.5),
-                       "raggi": ("riser", 0.0)}.get(e["k"], ("pop", 0.45))
+            nome, g = {"timbro": ("bassdrop", 0.6), "flash": ("impact", 0.6), "emoji": (["pop", "boing"][j % 2], 0.55),
+                       "cartello": ("pop", 0.5), "raggi": ("riser", 0.0)}.get(e["k"], ("pop", 0.45))
+            if e["k"] in ("timbro", "flash"):
+                metti_sfx(sfx, suono("riser"), e["t"] - 1.9, 0.25)
             if g:
                 metti_sfx(sfx, suono(nome), e["t"], g)
             for x in (e.get("voci") or e.get("righe") or []):
                 if isinstance(x, dict) and "t" in x:
-                    metti_sfx(sfx, suono("tick"), x["t"], 0.5)
+                    metti_sfx(sfx, suono("notifica" if e["k"] in ("chat", "messaggi") else "tick"), x["t"], 0.45)
         prec = b
+    att = att * media(stop, int(SR * 0.05))
     y = v + mus * att + sfx
     y[-int(SR * 1.2):] *= np.linspace(1, 0, int(SR * 1.2))
     # 03/12: volume da reel (~-15 dB medi) con limitatore morbido, così i colpi forti non abbassano tutto

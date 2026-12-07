@@ -8,12 +8,12 @@ for ID in "$@"; do
   echo "== $ID"
   abbassa &
   if [[ "$ID" == Y* ]]; then   # video lungo YouTube 16:9
-    npx remotion render src/index.ts "CC2W-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || echo "ERRORE $ID"
-    npx remotion still src/index.ts "CC2THUMB-$ID" "$OUT/$ID-miniatura.jpg" --public-dir=public-cc2 --log=error
+    ./node_modules/.bin/remotion render src/index.ts "CC2W-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || echo "ERRORE $ID"
+    ./node_modules/.bin/remotion still src/index.ts "CC2THUMB-$ID" "$OUT/$ID-miniatura.jpg" --public-dir=public-cc2 --log=error
     ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$ID.mp4"; continue
   fi
-  npx remotion render src/index.ts "CC2-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || { echo "ERRORE $ID"; continue; }
-  npx remotion still src/index.ts "CC2COVER-$ID" "$OUT/$ID-copertina.jpg" --public-dir=public-cc2 --log=error
+  ./node_modules/.bin/remotion render src/index.ts "CC2-$ID" "$OUT/$ID.mp4" --public-dir=public-cc2 --concurrency=1 --crf=20 --log=error || { echo "ERRORE $ID"; continue; }
+  ./node_modules/.bin/remotion still src/index.ts "CC2COVER-$ID" "$OUT/$ID-copertina.jpg" --public-dir=public-cc2 --log=error
   python -c "from PIL import Image; Image.open('$OUT/$ID-copertina.jpg').crop((0,285,1080,1635)).save('$OUT/$ID-copertina-griglia.jpg')"
   bash ../script/tt_copertina.sh "$OUT/$ID.mp4" "$OUT/$ID-copertina.jpg" "$OUT/$ID-ttc.mp4"
   ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$ID.mp4"
