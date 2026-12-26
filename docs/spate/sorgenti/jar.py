@@ -48,7 +48,7 @@ def jar(k,rot,pos=(0,0),sc_=1,level=1.90,col=None,tex=None):
         obs.append(lathe('p',[[.001,.034],[.92,.034],[.962,.07],[.962,level],[.80,level+.012],[.001,level+.02]],polv('#e58aa4' if 'pump' in k else '#f4f1ea')))
     for q_ in obs:q_.parent=root
     root.rotation_euler[2]=math.radians(rot);root.location=(pos[0],pos[1],pos[2] if len(pos)>2 else 0);root.scale=(sc_,)*3
-SM=.794
+SM=.794;LV10=.975;CB={'pump':'#ff4a26','forza':'#2438e6','sali':'#ffc400','sonno':'#5b1fa8'};CT={'pump':'#f7d9d0','forza':'#d3def7','sali':'#fbeab0','sonno':'#e2d5f3'}
 if view=='linea':
     jar('pump',-4,(-1.15,.55));jar('sali',-4,(1.15,.55));jar('forza',-2,(-2.75,-.55),SM);jar('sonno',-6,(2.75,-.55),SM);jar('pump10',-5,(0,-1.35),SM)
 elif view=='scaffale':
@@ -65,9 +65,13 @@ elif view=='scaffale':
             x=(i-(n-1)/2)*2.14;z=3.25 if r==0 else 0
             if kk[0]=='g' and kk[1].isdigit():jar(kk,random.uniform(-6,6),(x,0,z),.99,col=GC[int(kk[1])],tex=kk+'.png')
             else:jar(kk,-2-x*1.2,(x,-.1,z),1)
+elif view=='formati':jar('pump',-6,(-1.0,.35));jar('pump10',-6,(1.25,-.5),SM)
+elif view[:4]=='cov-':jar(view[4:],-3)
+elif view[:3]=='st-':jar(view[3:],80)
+elif view=='asta':jar('pump',-46,level=LV10)
 else:jar(view.split('-')[0],{'f':-3,'s':-46,'r':-122,'l':80}[view.split('-')[1]])
 # sfondo curvo
-BGC={'linea':'#f7d9d0','scaffale':'#dddddd','pump-f':'#ff4a26','forza-f':'#2438e6','sali-f':'#ffc400','sonno-f':'#5b1fa8'}.get(view,'#f7d9d0')
+BGC={'linea':'#f7d9d0','scaffale':'#dddddd','pump-f':'#ff4a26','cov-'+view[4:]:CB.get(view[4:]),'st-'+view[3:]:CT.get(view[3:]),'forza-f':'#2438e6','sali-f':'#ffc400','sonno-f':'#5b1fa8'}.get(view,'#f7d9d0')
 bg,_=mat('bg',BGC,.9);p=[(-9,)]
 ys=np.concatenate([np.linspace(-14,4,10),4+3*np.sin(np.linspace(0,math.pi/2,16)[1:]),[7]]);zs=np.concatenate([np.zeros(10),3-3*np.cos(np.linspace(0,math.pi/2,16)[1:]),[16]])
 v=[(x,y,z) for y,z in zip(ys,zs) for x in(-22,22)];f=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(ys)-1)];me=bpy.data.meshes.new('bg');me.from_pydata(v,[],f);me.materials.append(bg);[setattr(p,'use_smooth',True) for p in me.polygons];sc.collection.objects.link(bpy.data.objects.new('bg',me))
@@ -78,6 +82,9 @@ area((-5,-3.2,5.2),(0,0,1.1),1.6,5,620,(1,.97,.92));area((5.5,-1.5,3),(0,0,1.2),
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(.8,.95,.97,1);wd.node_tree.nodes['Background'].inputs[1].default_value=.32
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
 loc,to,cam.lens={'linea':((0,-14,3.1),(0,0,1.12),60),'scaffale':((0,-19,3.3),(0,0,2.85),50)}.get(view,((0,-11.2,2.7),(0,0,1.24),104))
+if view[:4]=='cov-':cam.shift_y=.10
+if view[:3]=='st-' or view=='asta':cam.shift_x=-.21
+if view=='formati':cam.lens=78;cam.shift_y=.10
 if view=='scaffale':
     for o in [o for o in sc.objects if o.type=='LIGHT']:bpy.data.objects.remove(o)
     area((0,-10,8),(0,0,2.5),16,3,2300);area((0,-8,-1),(0,0,1),14,1.5,350)

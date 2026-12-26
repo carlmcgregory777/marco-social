@@ -46,7 +46,10 @@ Formula snella: senza citicolina, tirosina e barbabietola. Spedizione a carico d
 | Intestino | psillio 12 g in 3 prese con molta acqua |
 
 
-## Raccolta fondi (26/12/2026, proposta: Marco non ha ancora deciso)
+## Slide per il sito (fatte il 26/12/2026)
+27 immagini 2000x2000: Pump 9, Forza 6, Sali 6, Sonno 6. Consegnate a Marco in uno zip, non salvate qui. Per rifarle: `node etichette.js`, `bash run3.sh`, poi `node slide.js` e `node tavole.js`. I barattoli sono immagini 3D: prima di vendere servono foto vere e il controllo dei testi da parte del consulente.
+
+## Raccolta fondi (26/12/2026, IN PAUSA: Marco vuole prima finire il progetto)
 Piano in `SPATE-piano-fondi.pdf`, conti in `SPATE-budget.xlsx` (sorgenti: `piano.js`, `budget.py`). Kickstarter sconsigliato per Pump (le copie delle regole vietano le bevande energetiche; la pagina ufficiale non si apre da qui, va letta da Marco), Indiegogo vieta gli integratori. Consiglio: preordini sul sito proprio, dopo una prova da circa 3.200 €. Lancio Pump + Forza stimato 134.000 €, linea completa 220.000 €. Green Theory: ha già integratori propri, quindi partire da una prova in una palestra. Messaggio pronto nel PDF, NON inviato.
 
 ## Proposte scartate
