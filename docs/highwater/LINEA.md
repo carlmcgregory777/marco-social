@@ -1,6 +1,6 @@
-# GHISA: linea di integratori, bozza del 26/12/2026
+# HIGHWATER: linea di integratori, bozza del 26/12/2026
 
-Stato: PROPOSTA, nome e grafica non ancora approvati da Marco. Stile chiesto da Marco: bodybuilding anni 2000. Bocciati prima: «Zero Volt», «Piena», «q.b.».
+Stato: PROPOSTA, nome e grafica non ancora approvati da Marco. Idea chiesta da Marco: fiume in piena, nome in inglese, attenzione ai colori. Bocciati prima: «Zero Volt», «Piena», «q.b.», «Ghisa» (troppo vintage, poi in metallo liquido). Scartati perché già usati da altri pre-workout: Flood, Torrent, Swell. Colori: petrolio #042c30, schiuma #e6f1ec, arancio #ff5c1f.
 
 Regole della linea: dose scritta davanti, pochi ingredienti, niente funzioni senza prove.
 
@@ -18,4 +18,4 @@ Regole della linea: dose scritta davanti, pochi ingredienti, niente funzioni sen
 
 Da fare prima di vendere: ricerca marchio (UIBM/EUIPO), consulente regolatorio, officina autorizzata, notifica al Ministero.
 
-Rifare le immagini: copiare `sorgenti/` in una cartella, `npm i three @fontsource/russo-one @fontsource/archivo-narrow`, `pip install scipy pillow numpy fonttools brotli`, poi `python3 ghisa.py '10 g=GLICEROLO 65%|6 g=CITRULLINA|3 g=CREATINA' PUMP x '0 mg CAFFEINA   620 g   20 DOSI' G0.png` e `node go5.js` (serve Playwright).
+Rifare le immagini: copiare `sorgenti/` in una cartella, `npm i three @fontsource/archivo @fontsource/archivo-narrow`, `pip install scipy pillow numpy fonttools brotli`, convertire con fontTools Archivo 900 in `a9.ttf` e Archivo Narrow 700 in `an.ttf`, poi `python3 river.py HW` e `node go7.js` (serve Playwright).
