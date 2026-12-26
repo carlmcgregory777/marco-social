@@ -1,0 +1,50 @@
+# SPATE: marchio e linea di integratori, bozza del 26/12/2026
+
+Stato: PROPOSTA, nome e grafica non ancora approvati da Marco.
+
+## Marchio
+- Nome: SPATE. In inglese «a river in spate» è un fiume in piena.
+- Segno: la scritta sale lettera dopo lettera, come l'acqua. Nei video parte bassa e sale; da ferma si usa sempre alta. Codice in `sorgenti/logo.js`.
+- Colori (fondo / scritta / testi): Pump #ff4a26 / #ffe3dc / #3d0a12. Forza #2438e6 / #d6e6ff. Sali #ffc400 / #0b3a5e. Sonno #5b1fa8 / #ecd9ff.
+- Caratteri: Archivo 900 per titoli e numeri, Archivo Narrow 700 per il resto.
+- Tono: frasi corte, prima il numero, solo indicazioni che si possono scrivere in etichetta. Mai scherzare su alluvioni vere.
+
+## Confezione (richieste di Marco)
+- Barattolo standard, prodotto da terzi. Trasparente, con sleeve termoretraibile stampata e una striscia lasciata scoperta con le tacche delle dosi. Chiedere al terzista: sleeve con finestra, tappo colorato di serie, tenuta della polvere alla luce.
+- Lancio: Pump 20 dosi (620 g), Pump 10 dosi (310 g), Forza 90 dosi (306 g), Sali 20 dosi (660 g), Sonno 60 dosi (300 g). Pesi di Sali e Sonno stimati.
+
+## Prezzi (STIME, da rifare con i preventivi; conto in `sorgenti/conto.py`)
+| Prodotto | Prezzo IVA inclusa | Costo stimato |
+|---|---|---|
+| Pump 20 dosi, formula completa | 49,90 € | 28,70 € |
+| Pump 10 dosi, formula completa | 29,90 € | 15,90 € |
+| Pump 20 dosi, formula snella | 44,90 € | 18,70 € |
+| Pump 10 dosi, formula snella | 24,90 € | 10,90 € |
+| Forza 90 dosi | 29,90 € | 10,40 € |
+| Sali 20 dosi | 19,90 € | 7,50 € |
+| Sonno 60 dosi | 24,90 € | 10,50 € |
+
+Formula snella: senza citicolina, tirosina e barbabietola. Spedizione a carico del cliente, pubblicità esclusa. IVA 10% solo se la Dogana classifica il prodotto nella voce 2106, altrimenti 22%.
+
+## Formule di tutta la linea
+| Prodotto | Formula al giorno |
+|---|---|
+| Pump | GlycoPump 10 g, citrullina 6 g, creatina 3 g, betaina 1,5 g, citicolina 500 mg, tirosina 2 g, barbabietola 3 g, sali |
+| Forza | creatina 3 g (solo nei giorni senza Pump) |
+| Sali | carboidrati 30 g, sodio 460 mg, potassio 150 mg in 500 ml |
+| Sonno | melatonina 1 mg, glicina 3 g, magnesio 150 mg |
+| Focus | caffeina 100 mg, L-teanina 200 mg |
+| Cuore | EPA + DHA 1 g |
+| Ossa | calcio 400 mg, vitamina D3 25 µg, vitamina K2 75 µg |
+| Difese | vitamina C 200 mg, zinco 10 mg, selenio 55 µg |
+| Intestino | psillio 12 g in 3 prese con molta acqua |
+
+
+## Proposte scartate
+«Zero Volt», «Piena», «q.b.», «Ghisa» (troppo vintage, poi in metallo liquido), «Highwater» (linee d'acqua), SPATE con onda in rilievo o stampata. Nomi già usati da altri pre-workout: Flood, Torrent, Swell.
+
+## Da fare prima di vendere
+Ricerca marchio (UIBM/EUIPO), consulente regolatorio, officina autorizzata, notifica al Ministero (una per prodotto), misura dell'osmolalità di Sali (serve 200-330 mOsm/kg per le sue indicazioni).
+
+## Rifare le immagini
+Copiare `sorgenti/` in una cartella con `a9.ttf` (Archivo 900) e `an.ttf` (Archivo Narrow 700). `pip install bpy pillow numpy`, poi `node etichette.js`, `bash run.sh`, `node tavole.js`, `node video.js`. Per lo scaffale servono anche `g0.png`-`g3.png`, etichette generiche inventate.
