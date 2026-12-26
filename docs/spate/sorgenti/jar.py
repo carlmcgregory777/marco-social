@@ -65,7 +65,7 @@ elif view=='scaffale':
             x=(i-(n-1)/2)*2.14;z=3.25 if r==0 else 0
             if kk[0]=='g' and kk[1].isdigit():jar(kk,random.uniform(-6,6),(x,0,z),.99,col=GC[int(kk[1])],tex=kk+'.png')
             else:jar(kk,-2-x*1.2,(x,-.1,z),1)
-else:jar(view.split('-')[0],{'f':-3,'s':-46,'r':-122}[view.split('-')[1]])
+else:jar(view.split('-')[0],{'f':-3,'s':-46,'r':-122,'l':80}[view.split('-')[1]])
 # sfondo curvo
 BGC={'linea':'#f7d9d0','scaffale':'#dddddd','pump-f':'#ff4a26','forza-f':'#2438e6','sali-f':'#ffc400','sonno-f':'#5b1fa8'}.get(view,'#f7d9d0')
 bg,_=mat('bg',BGC,.9);p=[(-9,)]

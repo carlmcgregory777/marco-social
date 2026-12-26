@@ -1,6 +1,6 @@
 # SPATE: marchio e linea di integratori, bozza del 26/12/2026
 
-Stato: PROPOSTA, nome e grafica non ancora approvati da Marco.
+Stato: marchio SPATE, scritta e colori APPROVATI da Marco il 26/12/2026. Formula di Pump (completa o snella) e prezzi ancora da decidere.
 
 ## Marchio
 - Nome: SPATE. In inglese «a river in spate» è un fiume in piena.
@@ -12,6 +12,12 @@ Stato: PROPOSTA, nome e grafica non ancora approvati da Marco.
 ## Confezione (richieste di Marco)
 - Barattolo standard, prodotto da terzi. Trasparente, con sleeve termoretraibile stampata e una striscia lasciata scoperta con le tacche delle dosi. Chiedere al terzista: sleeve con finestra, tappo colorato di serie, tenuta della polvere alla luce.
 - Lancio: Pump 20 dosi (620 g), Pump 10 dosi (310 g), Forza 90 dosi (306 g), Sali 20 dosi (660 g), Sonno 60 dosi (300 g). Pesi di Sali e Sonno stimati.
+
+## Materie prime a marchio (richiesta di Marco: ben visibili davanti e di fianco)
+- Pump: GlycoPump, Kyowa Quality, Creapure, Ajipure, BetaPower, Cognizin. Forza: Creapure. Sonno: TRAACS (magnesio). Sali: nessuna.
+- Sono marchi registrati, non tutti brevetti: in etichetta si scrive «materie prime a marchio». Si possono usare solo comprando quella materia prima e con il permesso del produttore. Per il logo Creapure serve un contratto di licenza firmato con Alzchem. Le condizioni degli altri vanno chieste.
+- Da confermare con i fornitori: produttore attuale di Kyowa Quality, scheda tecnica di ogni materia prima.
+- Di fianco c'è la storia «Perché l'abbiamo fatto così». Solo fatti veri, nessun effetto non autorizzato. Va riletta dal consulente regolatorio.
 
 ## Prezzi (STIME, da rifare con i preventivi; conto in `sorgenti/conto.py`)
 | Prodotto | Prezzo IVA inclusa | Costo stimato |

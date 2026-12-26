@@ -1,0 +1,1 @@
+for a in "pump-l 1080 1350 22" "pump-f 1080 1350 22" "linea 2000 1340 22" "sonno-l 1080 1350 16" "forza-l 1080 1350 16";do set -- $a;../bv/bin/python jar.py $1 R-$1.png $2 $3 $4 >l-$1.txt 2>&1;echo $1;done
