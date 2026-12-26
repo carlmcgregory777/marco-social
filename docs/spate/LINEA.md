@@ -46,6 +46,9 @@ Formula snella: senza citicolina, tirosina e barbabietola. Spedizione a carico d
 | Intestino | psillio 12 g in 3 prese con molta acqua |
 
 
+## Raccolta fondi (26/12/2026, proposta: Marco non ha ancora deciso)
+Piano in `SPATE-piano-fondi.pdf`, conti in `SPATE-budget.xlsx` (sorgenti: `piano.js`, `budget.py`). Kickstarter sconsigliato per Pump (le copie delle regole vietano le bevande energetiche; la pagina ufficiale non si apre da qui, va letta da Marco), Indiegogo vieta gli integratori. Consiglio: preordini sul sito proprio, dopo una prova da circa 3.200 €. Lancio Pump + Forza stimato 134.000 €, linea completa 220.000 €. Green Theory: ha già integratori propri, quindi partire da una prova in una palestra. Messaggio pronto nel PDF, NON inviato.
+
 ## Proposte scartate
 «Zero Volt», «Piena», «q.b.», «Ghisa» (troppo vintage, poi in metallo liquido), «Highwater» (linee d'acqua), SPATE con onda in rilievo o stampata. Nomi già usati da altri pre-workout: Flood, Torrent, Swell.
 
