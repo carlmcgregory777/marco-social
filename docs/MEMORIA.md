@@ -8,6 +8,7 @@ Promemoria: ricordarli a Marco quando sono vicini (nell'email giornaliera e quan
 - `docs/business-plan.html` — versione corta del piano (pagina https://claude.ai/artifact/Nft8HFKMQ4z7BqsidHMPVS).
 - `docs/STORIE-IN-EVIDENZA.md` — piano delle storie in evidenza (valore ora, conversione dopo il link).
 - `docs/PAGINE-COMMENTI.md` — pagine dove commentare (A: gianluigi_ventre, maricaguglielmi_, unger_academy).
+- `docs/INVESTIMENTI.md` — sezione investimenti: spunti da verificare (dal 31/12/2026).
 - `docs/PIANO-30-GIORNI.md`, `docs/STATO.md`, `docs/kit-instagram-algory.md`.
 
 ## Decisioni prese (non rimetterle in discussione senza Marco)
@@ -70,3 +71,4 @@ Promemoria: ricordarli a Marco quando sono vicini (nell'email giornaliera e quan
 - 05/11/2026: Marco decide che OGNI video YouTube ha in descrizione il blocco link fisso (Instagram, TikTok, Higgsfield fpr=marco-778d82, ElevenLabs try.elevenlabs.io/gn3nv5cobv4u, Runpod ref=dsiqpys9, + Algory/STANGA50), con la riga «link affiliati». Testo pronto in docs/YOUTUBE-LINK-DESCRIZIONE.md. Obiettivo futuro: sponsor nei video.
 - 12/11/2026: Stato dell'account di @cthe.trader = NON consigliabile per «Link» (era c-thetrader.com/link, con Algory primo pulsante via /vai/algory). Marco ha tolto il link il 12/11. Pagina link a norma pronta in sito/link/index.html (link diretto algory.app, #ad, avviso di rischio), NON pubblicata. DECISIONE di Marco: pubblicarla (commit + push → Netlify) e rimettere il link nel profilo SOLO quando Marco dice che Stato dell'account è tornato verde; poi 4-5 giorni di controllo. Niente cloaking. Dettagli: docs/AFFILIATI-INSTAGRAM.md.
 - 02/12/2026: Marco decide «per il momento video a costo zero». Nuovo format «I Conti di C» (ispirato a @UgoPaga): voce narrante Julian (ElevenLabs diretto) su C in pose fisse, niente labiale, carte con i numeri e contatore SOLDI DI C. 10 reel K1-K10 sui soldi di tutti i giorni in produzione/conti-di-c (episodi.py, costruisci.py, render.sh, PUBBLICAZIONE.md). Hook sempre parlato+scritto+visivo dalla guida 140 hook (theory/rif-hook/SINTESI-140-HOOK.md). Video lungo YouTube Y1 «auto da 25.000 €» in produzione/conti-di-c/youtube-lungo. ElevenLabs: piano Starter, i crediti si azzerano il 4 di ogni mese alle ~22:09.
+- 31/12/2026: Marco chiede di tenere a mente, nella sezione investimenti, i consigli del reel di @tommy.verse «Come fare i milioni nel 2027 secondo a16z». Creata `docs/INVESTIMENTI.md` con la fonte a16z probabile. Il reel NON è stato visto (Instagram blocca il download): servono il video o i punti da Marco.
